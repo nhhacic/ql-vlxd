@@ -609,7 +609,7 @@
               </div>
               <div style="border-left:2px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:10px;">
                 <a class="hv-btn hv-shine" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở bản chạy thử ↗</a>
-                <button type="button" class="hv-btn-line" onclick="window.__goSlide(10)">Xem video demo (01:57)</button>
+                <button type="button" class="hv-btn-line" onclick="window.__goSlide(10)">Xem video demo (02:30)</button>
               </div>
             </div>
           </div>
@@ -757,7 +757,7 @@
     /* 05 · DEMO 1: BẢNG ĐIỀU HÀNH (VIDEO 1) */
     {
       key: 'demo-dashboard', title: 'Demo 1 – Bảng điều hành lãnh đạo & Cảnh báo sớm', part: 'Chặng 2 · Trình diễn thực tế', seconds: 55, transition: 'slide',
-      note: 'Bước vào Chặng 2 – Trình diễn thực tế. Màn hình Bảng điều hành giúp Lãnh đạo nắm toàn cảnh trong 10 giây: mức đáp ứng 4 nhóm vật liệu, biểu đồ cung–cầu 3/6/12 tháng, danh sách công trình rủi ro nhất và danh mục việc cần xử lý ngay. Mời anh/chị xem đoạn video thao tác thật dài 22 giây minh họa Bảng điều hành và Bản đồ cung ứng.',
+      note: 'Bước vào Chặng 2 – Trình diễn thực tế. Màn hình Bảng điều hành giúp Lãnh đạo nắm toàn cảnh trong 10 giây: mức đáp ứng 4 nhóm vật liệu, biểu đồ cung–cầu 3/6/12 tháng, danh sách công trình rủi ro nhất và danh mục việc cần xử lý ngay. Mời anh/chị xem đoạn video có thuyết minh tiếng Việt dài 32 giây minh họa Bảng điều hành và Bản đồ cung ứng.',
       html: () => brandFrame('Demo 1 · Bảng điều hành lãnh đạo', 5, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:18px;">
@@ -781,7 +781,7 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 1: Bảng điều hành &amp; Bản đồ cung ứng TP.HCM (00:22)', 'HD 720p', './img/dieu-hanh.png', './video/clip-1-dieu-hanh-ban-do.mp4', 'Bấm nút Phát để xem thao tác thật (có phụ đề tiếng Việt)', '<span class="hv-chip hv-chip-w" style="font-size:15px; padding:4px 12px;">Dữ liệu minh họa</span>')}
+            ${videoBox('Video 1: Bảng điều hành &amp; Bản đồ cung ứng TP.HCM (00:32)', 'HD · Có tiếng Việt', './img/dieu-hanh.png', './video/clip-1-dieu-hanh-ban-do.mp4', 'Bấm nút Phát để xem thao tác thật kèm thuyết minh &amp; phụ đề tiếng Việt', '<span class="hv-chip hv-chip-w" style="font-size:15px; padding:4px 12px;">Dữ liệu minh họa</span>')}
           </div>
         </div>`)
     },
@@ -789,7 +789,7 @@
     /* 06 · DEMO 2: BẢN ĐỒ CUNG ỨNG */
     {
       key: 'demo-map', title: 'Demo 2 – Bản đồ cung ứng TP.HCM sau sáp nhập', part: 'Chặng 2 · Trình diễn thực tế', seconds: 45, transition: 'slide',
-      note: 'Bản đồ cung ứng đặt toàn bộ mỏ, kho, điểm tập kết và công trình trọng điểm trên địa giới TP.HCM sau sáp nhập. Điểm đặc biệt an toàn cho cơ quan nhà nước: bản đồ sử dụng ranh giới hành chính tự chủ (có đầy đủ Hoàng Sa, Trường Sa), không gọi bản đồ nước ngoài nên chạy ổn định ngay cả khi mất Internet.',
+      note: 'Bản đồ cung ứng đặt toàn bộ mỏ, kho, điểm tập kết và công trình trọng điểm trên địa giới TP.HCM sau sáp nhập. Bản đồ sử dụng dữ liệu ranh giới hành chính nội bộ, không phụ thuộc bản đồ bên ngoài nên chạy ổn định ngay cả khi mất Internet.',
       html: () => brandFrame('Demo 2 · Bản đồ cung ứng TP.HCM', 6, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:18px;">
@@ -799,7 +799,7 @@
                 <li class="hv-bullet"><span><b>Chọn công trình (như Vành đai 3):</b> hiện ngay tuyến nối tới từng nguồn cung (nét dày theo khối lượng) và <b>số ngày đủ dùng tại công trường</b>.</span></li>
                 <li class="hv-bullet b-orange"><span><b>Chọn mỏ / kho / bãi tập kết:</b> xem đang cấp cho dự án nào và thời điểm dự kiến dùng hết công suất năm.</span></li>
                 <li class="hv-bullet"><span><b>Lọc riêng từng vật liệu:</b> tách mạng lưới Đá, Cát xây dựng, Cát san lấp, Đất đắp.</span></li>
-                <li class="hv-bullet b-green"><span><b>Tự chủ chủ quyền &amp; ngoại tuyến:</b> ranh giới 34 tỉnh/thành sau sáp nhập, hiển thị đầy đủ <b>Hoàng Sa, Trường Sa</b>, không phụ thuộc mạng ngoài.</span></li>
+                <li class="hv-bullet b-green"><span><b>Dữ liệu nội bộ &amp; chạy ngoại tuyến:</b> ranh giới 34 tỉnh/thành sau sáp nhập tích hợp sẵn, không phụ thuộc dịch vụ bên ngoài.</span></li>
               </ul>
             </div>
             <div class="hv-fx hv-fx-up" style="--d:280ms; display:flex; gap:14px;" data-native-cursor data-nonav>
@@ -853,7 +853,7 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 2: Mỏ A1 hết công suất → Chủ đầu tư đổi tiến độ Mộc Bài → Sở nhận ngay (00:25)', 'HD 720p', './img/nguon-cung.png', './video/clip-2-nguon-nhu-cau.mp4', 'Chủ đầu tư chỉ thấy dự án của mình; mọi điều chỉnh gắn cờ "Chờ Sở kiểm tra"', '<span class="hv-chip hv-chip-o" style="font-size:15px; padding:4px 12px;">Liên thông tức thời</span>')}
+            ${videoBox('Video 2: Mỏ A1 hết công suất → Chủ đầu tư đổi tiến độ Mộc Bài (00:31)', 'HD · Có tiếng Việt', './img/nguon-cung.png', './video/clip-2-nguon-nhu-cau.mp4', 'Chủ đầu tư chỉ thấy dự án của mình; mọi điều chỉnh gắn cờ "Chờ Sở kiểm tra"', '<span class="hv-chip hv-chip-o" style="font-size:15px; padding:4px 12px;">Liên thông tức thời</span>')}
           </div>
         </div>`)
     },
@@ -882,7 +882,7 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 3: Mỏ A1 dừng 30 ngày → Tìm nguồn bù → Lãnh đạo duyệt (00:19)', 'HD 720p', './img/tinh-huong.png', './video/clip-3-tinh-huong-dieu-phoi.mp4', 'Quyết định cuối cùng luôn do người có thẩm quyền phê duyệt', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Kiểm soát thẩm quyền</span>')}
+            ${videoBox('Video 3: Mỏ A1 dừng 30 ngày → Tìm nguồn bù → Lãnh đạo duyệt (00:30)', 'HD · Có tiếng Việt', './img/tinh-huong.png', './video/clip-3-tinh-huong-dieu-phoi.mp4', 'Quyết định cuối cùng luôn do người có thẩm quyền phê duyệt', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Kiểm soát thẩm quyền</span>')}
           </div>
         </div>`)
     },
@@ -914,7 +914,7 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 4: Chuyến hợp lệ → Phiếu quay vòng → Lập phiếu QR → Nhận hàng (00:30)', 'HD 720p', './img/truy-xuat.png', './video/clip-4-truy-xuat-qr.mp4', 'Quét trực tiếp bằng camera điện thoại (HTTPS) hoặc tra cứu bằng mã phiếu', '<span class="hv-chip hv-chip-r" style="font-size:15px; padding:4px 12px;">Đối chiếu 3 phía</span>')}
+            ${videoBox('Video 4: Chuyến hợp lệ → Phiếu quay vòng → Lập phiếu QR → Nhận hàng (00:31)', 'HD · Có tiếng Việt', './img/truy-xuat.png', './video/clip-4-truy-xuat-qr.mp4', 'Quét trực tiếp bằng camera điện thoại (HTTPS) hoặc tra cứu bằng mã phiếu', '<span class="hv-chip hv-chip-r" style="font-size:15px; padding:4px 12px;">Đối chiếu 3 phía</span>')}
           </div>
         </div>`)
     },
@@ -947,20 +947,20 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 5: 4 báo cáo xuất Excel &amp; Lệnh cài đặt giọng nói Việt – Anh (00:23)', 'HD 720p', './img/bao-cao.png', './video/clip-5-bao-cao-giong-noi.mp4', '1 nút bấm xuất file Excel đủ 4 trang tính và hỗ trợ in ấn khổ A4', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Khớp số 100%</span>')}
+            ${videoBox('Video 5: 4 báo cáo xuất Excel &amp; Lệnh cài đặt giọng nói Việt – Anh (00:26)', 'HD · Có tiếng Việt', './img/bao-cao.png', './video/clip-5-bao-cao-giong-noi.mp4', '1 nút bấm xuất file Excel đủ 4 trang tính và hỗ trợ in ấn khổ A4', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Khớp số 100%</span>')}
           </div>
         </div>`)
     },
 
     /* 11 · VIDEO TỔNG HỢP TRỌN KỊCH BẢN (01:57) */
     {
-      key: 'full-video', title: 'Video tổng hợp trọn kịch bản (01:57)', part: 'Chặng 2 · Trình diễn thực tế', seconds: 45, transition: 'fade',
-      note: 'Toàn bộ 5 phân cảnh vừa trình bày được ghép trong một video duy nhất dài 1 phút 57 giây (3,2 MB), chạy hoàn toàn ngoại tuyến làm phương án dự phòng nếu mất mạng hoặc gửi kèm hồ sơ cho Lãnh đạo xem nhanh. Anh/chị có thể bấm vào bất kỳ 1 trong 5 mốc bên dưới để nhảy tới đúng phân cảnh.',
+      key: 'full-video', title: 'Video tổng hợp trọn kịch bản (02:30)', part: 'Chặng 2 · Trình diễn thực tế', seconds: 45, transition: 'fade',
+      note: 'Toàn bộ 5 phân cảnh vừa trình bày được ghép trong một video duy nhất dài 2 phút 30 giây (5,4 MB) kèm thuyết minh tiếng Việt đầy đủ, chạy hoàn toàn ngoại tuyến làm phương án dự phòng nếu mất mạng hoặc gửi kèm hồ sơ cho Lãnh đạo xem nhanh. Anh/chị có thể bấm vào bất kỳ 1 trong 5 mốc bên dưới để nhảy tới đúng phân cảnh.',
       html: () => brandFrame('Video tổng hợp trọn kịch bản', 11, 2, `
         <div style="display:flex; flex-direction:column; height:100%; justify-content:space-between;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
-            <p class="hv-p"><b>Thời lượng 01 phút 57 giây (HD 720p)</b> — bấm vào 5 mốc bên dưới để nhảy trực tiếp từng phân cảnh</p>
-            <a data-native-cursor data-nonav class="hv-btn-navy" href="./video/demo-tong-hop.mp4" download="CIC-Demo-Dieu-phoi-VLXD-TPHCM.mp4">Tải video (.mp4 · 3,2 MB)</a>
+            <p class="hv-p"><b>Thời lượng 02 phút 30 giây (HD 720p · Có thuyết minh tiếng Việt)</b> — bấm vào 5 mốc để nhảy từng cảnh</p>
+            <a data-native-cursor data-nonav class="hv-btn-navy" href="./video/demo-tong-hop.mp4" download="CIC-Demo-Dieu-phoi-VLXD-TPHCM.mp4">Tải video (.mp4 · 5,4 MB)</a>
           </div>
           <div class="hv-media hv-fx hv-fx-zoom" style="max-width:1040px; width:100%; margin:0 auto;" data-native-cursor data-nonav>
             <div class="hv-media-stage">
@@ -969,10 +969,10 @@
           </div>
           <div class="chap-grid" id="chap-grid" data-native-cursor data-nonav>
             <button type="button" class="chap-btn active" data-t="0"><div class="chap-t">00:00 · Cảnh 1</div><div class="chap-n">Bảng điều hành &amp; Bản đồ TP.HCM</div></button>
-            <button type="button" class="chap-btn" data-t="21.5"><div class="chap-t">00:21 · Cảnh 2</div><div class="chap-n">Nguồn cung &amp; Chủ đầu tư đổi tiến độ</div></button>
-            <button type="button" class="chap-btn" data-t="46.2"><div class="chap-t">00:46 · Cảnh 3</div><div class="chap-n">Mỏ dừng 30 ngày &amp; Lãnh đạo duyệt</div></button>
-            <button type="button" class="chap-btn" data-t="64.7"><div class="chap-t">01:05 · Cảnh 4</div><div class="chap-n">Truy xuất QR &amp; Lập/nhận phiếu</div></button>
-            <button type="button" class="chap-btn" data-t="94.2"><div class="chap-t">01:34 · Cảnh 5</div><div class="chap-n">Báo cáo Excel &amp; Cài đặt giọng nói</div></button>
+            <button type="button" class="chap-btn" data-t="32.4"><div class="chap-t">00:32 · Cảnh 2</div><div class="chap-n">Nguồn cung &amp; Chủ đầu tư đổi tiến độ</div></button>
+            <button type="button" class="chap-btn" data-t="63.1"><div class="chap-t">01:03 · Cảnh 3</div><div class="chap-n">Mỏ dừng 30 ngày &amp; Lãnh đạo duyệt</div></button>
+            <button type="button" class="chap-btn" data-t="92.9"><div class="chap-t">01:33 · Cảnh 4</div><div class="chap-n">Truy xuất QR &amp; Lập/nhận phiếu</div></button>
+            <button type="button" class="chap-btn" data-t="123.8"><div class="chap-t">02:04 · Cảnh 5</div><div class="chap-n">Báo cáo Excel &amp; Cài đặt giọng nói</div></button>
           </div>
         </div>`)
     },
@@ -1009,7 +1009,7 @@
               </div>
               <ul class="hv-list" style="gap:11px;">
                 <li class="hv-bullet b-green"><span>Đủ 9 màn hình nghiệp vụ trên máy tính &amp; điện thoại.</span></li>
-                <li class="hv-bullet b-green"><span>Bản đồ TP.HCM sau sáp nhập, chuẩn chủ quyền, chạy ngoại tuyến.</span></li>
+                <li class="hv-bullet b-green"><span>Bản đồ TP.HCM sau sáp nhập tích hợp sẵn, chạy ngoại tuyến.</span></li>
                 <li class="hv-bullet b-green"><span>Thử tình huống giả định, gợi ý nguồn bù, tách quyền lập – duyệt.</span></li>
                 <li class="hv-bullet b-green"><span>Truy xuất QR 3 phía, phát hiện 5 bất thường, nhập/xuất Excel.</span></li>
               </ul>
