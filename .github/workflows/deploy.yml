@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Tải mã nguồn
-        uses: actions/checkout@v4
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
 
       - name: Cài đặt Node.js 22
         uses: actions/setup-node@v4
