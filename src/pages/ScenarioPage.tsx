@@ -57,17 +57,17 @@ export function ScenarioPage() {
   return (
     <>
       <PageHead title="Thử tình huống và điều phối" desc={`Xem công trình nào thiếu trước, thiếu bao nhiêu và lấy nguồn nào bù, trong ${h} tháng tới`} />
-      <div className="grid gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid gap-4 xl:grid-cols-[308px_minmax(0,1fr)]">
         <div className="space-y-4"><ScenarioBuilder data={data} scenarios={scenarios} setScenarios={setScenarios} /></div>
         <div className="min-w-0 space-y-4">
           <Card title="Tác động so với hiện trạng" flush
             note={!scenarios.length ? 'Chọn một tình huống ở khung bên để bắt đầu' : worse.length ? `${worse.length} nhu cầu bị ảnh hưởng, thiếu thêm ${fmtShort(extra)} m³. Xếp theo thứ tự bị thiếu trước.` : `Không công trình nào thiếu thêm trong ${h} tháng tới.`}>
-            {worse.length > 0 && <Scroll><table className="tbl">
-              <thead><tr><th>Công trình</th><th>Vật liệu</th><th>Thiếu thêm từ</th><th className="num">Trước</th><th className="num">Sau</th><th className="num">Thiếu thêm, m³</th><th /></tr></thead>
+            {worse.length > 0 && <Scroll><table className="tbl tbl-tight">
+              <thead><tr><th>Công trình</th><th>Vật liệu</th><th>Từ</th><th className="num">Trước</th><th className="num">Sau</th><th className="num">Thiếu thêm, m³</th><th /></tr></thead>
               <tbody>{worse.map((r) => (
-                <tr key={r.p.id + r.m} className={focus === r ? 'bg-sunk' : ''}><td className="min-w-40 font-medium">{r.p.name}</td><td className="whitespace-nowrap">{matName(r.m)}</td><td>{MONTHS[r.hit]}</td><td className="num">{pct(r.before.ratio)}</td>
+                <tr key={r.p.id + r.m} className={focus === r ? 'bg-sunk' : ''}><td className="min-w-32 font-medium">{r.p.name}</td><td className="whitespace-nowrap">{matName(r.m)}</td><td className="whitespace-nowrap">{MONTHS[r.hit]}</td><td className="num">{pct(r.before.ratio)}</td>
                   <td className="num"><LevelTag level={levelOf(r.after.ratio, settings)} text={pct(r.after.ratio)} /></td><td className="num font-semibold">{fmt(r.after.short - r.before.short)}</td>
-                  <td><button type="button" className="btn" onClick={() => pick(r.p.id, r.m)}>Tìm nguồn bù</button></td></tr>))}</tbody></table></Scroll>}
+                  <td className="text-right"><button type="button" className="btn px-2.5" onClick={() => pick(r.p.id, r.m)}>Tìm nguồn bù</button></td></tr>))}</tbody></table></Scroll>}
             {better.length > 0 && <p className="border-t border-line px-4 py-2 text-ink2">Đỡ thiếu hơn: {better.map((r) => `${r.p.name} (${matName(r.m).toLowerCase()}, bớt ${fmtShort(r.before.short - r.after.short)} m³)`).join('; ')}.</p>}
           </Card>
 

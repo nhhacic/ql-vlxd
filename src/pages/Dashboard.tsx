@@ -44,7 +44,7 @@ export function Dashboard() {
         })}
       </div>
 
-      <div className="mb-4 grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="mb-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_348px]">
         <Card title={`${matName(mat)}: cung và cầu theo tháng, năm 2027`} note="Khả năng cung ứng gồm sản lượng trong tháng và tồn kho chuyển sang">
           <SupplyDemandChart rows={forecast.city[mat]} horizon={settings.horizon} />
         </Card>
@@ -61,22 +61,22 @@ export function Dashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_348px]">
         <Card title="Công trình rủi ro nhất" note="So nhu cầu với nguồn dự án đã ký hoặc đã được điều phối" flush
           action={<Link to="/du-bao" className="font-medium text-brand hover:underline">Xem tất cả {alerts.length} cảnh báo</Link>}>
           {alerts.length ? (
-            <Scroll><table className="tbl">
-              <thead><tr><th>Công trình</th><th>Vật liệu</th><th>Mức</th><th>Bắt đầu</th><th className="num">Tháng thấp nhất</th><th className="num">Thiếu cả kỳ, m³</th></tr></thead>
+            <Scroll><table className="tbl tbl-tight">
+              <thead><tr><th>Công trình</th><th>Vật liệu</th><th>Mức</th><th>Từ</th><th className="num">Thấp nhất</th><th className="num">Thiếu, m³</th></tr></thead>
               <tbody>{alerts.slice(0, 7).map((a) => (
                 <tr key={a.id}>
-                  <td className="min-w-44 font-medium">{name(a.projectId)}</td><td className="whitespace-nowrap">{matName(a.material)}</td><td><LevelTag level={a.level} /></td>
-                  <td>{MONTHS[a.month]}</td><td className="num">{MONTHS[a.worstMonth]}, {pct(a.ratio)}</td><td className="num">{fmtShort(a.totalShort)}</td>
+                  <td className="min-w-32 font-medium">{name(a.projectId)}</td><td className="whitespace-nowrap">{matName(a.material)}</td><td><LevelTag level={a.level} /></td>
+                  <td className="whitespace-nowrap">{MONTHS[a.month]}</td><td className="num">{MONTHS[a.worstMonth]}, {pct(a.ratio)}</td><td className="num">{fmtShort(a.totalShort)}</td>
                 </tr>))}</tbody>
             </table></Scroll>
           ) : <Empty>Mọi công trình đều đủ vật liệu trong kỳ.</Empty>}
         </Card>
         <Card title="Bối cảnh toàn Thành phố năm 2026" note="Số công bố cho 64 dự án, đơn vị triệu m³" flush>
-          <table className="tbl">
+          <table className="tbl tbl-tight">
             <thead><tr><th>Vật liệu</th><th className="num">Khai thác</th><th className="num">Nhu cầu</th><th className="num">Đáp ứng</th></tr></thead>
             <tbody>{MATERIALS.map(({ id, name: n }) => (
               <tr key={id}><td>{n}</td><td className="num">{CITY_2026[id].cap.toLocaleString('vi-VN')}</td><td className="num">{CITY_2026[id].need.toLocaleString('vi-VN')}</td><td className="num font-semibold">{pct(CITY_2026[id].cap / CITY_2026[id].need)}</td></tr>))}</tbody>

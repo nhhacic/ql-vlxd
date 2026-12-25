@@ -4,7 +4,8 @@ Bản demo giới thiệu với Sở Xây dựng TP.HCM: quản lý cung – c�
 
 ## Mở phần mềm
 
-Cần Node.js 22 trở lên. Lần đầu chạy `npm install`, sau đó:
+- **Chạy trực tuyến (HTTPS):** https://nhhacic.github.io/ql-vlxd/ (tự động cập nhật khi đẩy mã lên nhánh `main`).
+- **Chạy ngoại tuyến trên máy:** cần Node.js 22 trở lên. Lần đầu chạy `npm install`, sau đó:
 
 ```bash
 npm run build && npm run preview

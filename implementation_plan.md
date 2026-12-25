@@ -1,6 +1,6 @@
 # Kế hoạch xây dựng phần mềm Quản lý cung – cầu vật liệu xây dựng TP.HCM
 
-*Bản 1 – lập ngày 25/12/2026. Trạng thái: phạm vi demo (mục 6) đã duyệt và đã dựng xong đủ 9 màn hình, chạy trên máy, chưa đưa lên mạng. Cách mở xem [README.md](README.md).*
+*Bản 1 – lập ngày 25/12/2026. Trạng thái: phạm vi demo (mục 6) đã duyệt, dựng xong đủ 9 màn hình và đã xuất bản trực tuyến tại https://nhhacic.github.io/ql-vlxd/. Cách mở xem [README.md](README.md).*
 
 ## 1. Tóm tắt
 

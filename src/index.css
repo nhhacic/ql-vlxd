@@ -46,6 +46,10 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
   .tbl td { @apply border-b border-line px-3 py-2 align-top; }
   .tbl tbody tr:last-child td { @apply border-b-0; }
   .tbl th:first-child, .tbl td:first-child { @apply pl-4; }
+  .tbl th:last-child, .tbl td:last-child { @apply pr-4; }
+  .tbl-tight th, .tbl-tight td { @apply px-2; }
+  .tbl-tight th:first-child, .tbl-tight td:first-child { @apply pl-4; }
+  .tbl-tight th:last-child, .tbl-tight td:last-child { @apply pr-4; }
   .num { @apply text-right whitespace-nowrap tabular-nums; }
   .tbl th.num { @apply text-right; }
 }
