@@ -1,6 +1,6 @@
 import type { Settings } from './types';
 
-/** Khai báo công cụ cho trợ lý AI; bộ nhận lệnh dưới đây dùng cùng các hành động này. */
+/** Khai báo các hành động cài đặt bằng giọng nói. */
 export const VOICE_SETTINGS_TOOLS = [
   { name: 'set_alert_threshold', description: 'Đặt ngưỡng cảnh báo đỏ hoặc vàng, tính theo phần trăm nhu cầu được đáp ứng',
     parameters: { type: 'object', properties: { level: { type: 'string', enum: ['red', 'yellow'] }, percent: { type: 'integer', minimum: 10, maximum: 150 } }, required: ['level', 'percent'] } },

@@ -25,7 +25,7 @@ export function Dashboard() {
 
   return (
     <>
-      <PageHead title="Bảng điều hành" desc={`Cung – cầu ${settings.horizon} tháng tới của ${data.projects.length} công trình trong bản trình diễn`}><HorizonPicker /></PageHead>
+      <PageHead title="Bảng điều hành" desc={`Cung – cầu ${settings.horizon} tháng tới của ${data.projects.length} công trình trong bản chạy thử`}><HorizonPicker /></PageHead>
 
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {MATERIALS.map(({ id, name: n }) => {

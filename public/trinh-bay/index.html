@@ -432,7 +432,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
   </button>
   <span class="hv-sep hide-sm"></span>
-  <button type="button" class="hv-ctl hide-sm" id="timer-btn" title="Thời gian đã nói / dự kiến — bấm để đếm lại từ đầu">
+  <button type="button" class="hv-ctl hide-sm" id="timer-btn" title="Thời gian đã nói / dự kiến (bấm để đếm lại từ đầu)">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
     <span id="timer-txt">00:00 / 10:00</span>
   </button>
@@ -454,7 +454,7 @@
   <button type="button" class="hv-ctl" id="btn-full" title="Toàn màn hình (F)">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
   </button>
-  <a class="hv-ctl" style="background:var(--grad); color:#fff; padding:0 13px; margin-left:4px;" href="../#/dieu-hanh" target="_blank" rel="noopener" title="Mở phần mềm chạy thử trong thẻ mới">Demo ↗</a>
+  <a class="hv-ctl" style="background:var(--grad); color:#fff; padding:0 13px; margin-left:4px;" href="../#/dieu-hanh" target="_blank" rel="noopener" title="Mở bản chạy thử trong thẻ mới">Chạy thử ↗</a>
 </div>
 
 <div id="grid-overlay" data-native-cursor>
@@ -506,7 +506,7 @@
 <script>
 (() => {
   const STAGE_W = 1920, STAGE_H = 1080;
-  const CHAPTERS = ['Bài toán & Giải pháp', 'Trình diễn thực tế', 'Phạm vi & Lộ trình'];
+  const CHAPTERS = ['Bài toán & Giải pháp', 'Chạy thử phần mềm', 'Phạm vi & Lộ trình'];
 
   const brandFrame = (heading, page, chapter, bodyHtml, tint = false) => `
     <div class="hv-slide" style="background:${tint ? '#FBFAF8' : '#FFFFFF'};">
@@ -551,8 +551,8 @@
   const SLIDES = [
     /* 01 · TRANG BÌA (chuẩn CoverSlide CIC với skyline TP.HCM) */
     {
-      key: 'cover', title: 'Trang bìa – Giải pháp CIC Điều phối vật liệu xây dựng', part: 'Mở đầu', seconds: 30, transition: 'fade',
-      note: 'Kính chào Lãnh đạo và chuyên viên Phòng Kinh tế và Vật liệu xây dựng – Sở Xây dựng TP.HCM. Hôm nay Công ty CP Công nghệ và Tư vấn CIC xin trình bày giải pháp và bản chạy thử phần mềm Điều phối vật liệu xây dựng cho các công trình trọng điểm Thành phố. Trong khoảng 10 phút, chúng tôi đi qua 3 chặng: bài toán thực tế, trình diễn trực tiếp kèm video minh họa, và trao đổi thẳng thắn về phạm vi cùng lộ trình triển khai.',
+      key: 'cover', title: 'Trang bìa: CIC – Điều phối vật liệu xây dựng', part: 'Mở đầu', seconds: 30, transition: 'fade',
+      note: 'Kính chào Lãnh đạo và anh chị Phòng Kinh tế và Vật liệu xây dựng, Sở Xây dựng TP.HCM. Hôm nay Công ty CP Công nghệ và Tư vấn CIC xin giới thiệu bản chạy thử phần mềm Điều phối vật liệu xây dựng cho các công trình trọng điểm của Thành phố. Bài trình bày mất khoảng 10 phút, gồm 3 phần: bài toán thực tế, chạy thử phần mềm kèm video minh họa, và phạm vi cùng tiến độ triển khai.',
       html: () => `
         <div class="hv-slide" style="background:#F3F5F5;">
           <img src="./brand/bg-cover-skyline.webp" alt="" aria-hidden="true" class="hv-cover-img hv-kb-soft" />
@@ -578,16 +578,16 @@
               CIC – ĐIỀU PHỐI VẬT LIỆU XÂY DỰNG
             </h1>
             <p style="margin-top:16px; font-size:38px; font-weight:700; color:var(--navy);">
-              Quản lý cung – cầu đất, đá, cát &amp; truy xuất nguồn gốc cho công trình trọng điểm TP.HCM
+              Quản lý cung – cầu đất, đá, cát và truy xuất nguồn gốc cho công trình trọng điểm TP.HCM
             </p>
           </div>
 
           <div style="position:absolute; left:0; right:0; top:518px; display:flex; justify-content:center; gap:20px;">
             ${[
-              ['9 màn hình', 'Đã chạy thử đủ quy trình'],
-              ['Mô phỏng kịch bản', 'Đề xuất nguồn bù tối ưu'],
-              ['Truy xuất QR', 'Đối chiếu 3 phía, chặn 5 lỗi'],
-              ['Bản đồ TP.HCM', 'Sau sáp nhập · chạy offline'],
+              ['9 màn hình', 'Đủ các nghiệp vụ chính'],
+              ['Thử tình huống', 'Gợi ý nguồn bù theo cự ly'],
+              ['Truy xuất mã QR', 'Đối chiếu 3 phía, bắt 5 lỗi'],
+              ['Bản đồ TP.HCM', 'Đủ ranh giới sau sáp nhập'],
             ].map(([a, b], i) => `
               <div class="hv-fx hv-fx-pop" style="--d:${880 + i * 110}ms;">
                 <div style="width:326px; padding:18px 18px; border-radius:22px; background:rgba(255,255,255,.95); border:1px solid #FFD9C6; box-shadow:0 18px 34px -24px rgba(252,81,21,.65); text-align:center;">
@@ -600,7 +600,7 @@
           <div class="hv-fx hv-fx-up" style="--d:1380ms; --t:850ms; position:absolute; left:0; right:0; top:688px; display:flex; justify-content:center;">
             <div data-native-cursor data-nonav style="display:flex; align-items:center; gap:28px; padding:22px 34px; border-radius:26px; background:rgba(255,255,255,.96); border:1px solid var(--line); box-shadow:0 26px 54px -30px rgba(19,27,50,.55); backdrop-filter:blur(6px);">
               <div style="background:#fff; padding:8px; border-radius:14px; border:1px solid var(--line);">
-                <img src="./img/qr-demo.png" alt="Mã QR bản trình diễn" style="width:128px; height:128px; display:block;" />
+                <img src="./img/qr-demo.png" alt="Mã QR bản chạy thử" style="width:128px; height:128px; display:block;" />
               </div>
               <div style="border-left:2px solid var(--line); padding-left:28px;">
                 <p style="font-size:22px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:1.2px;">Kính trình bày trước</p>
@@ -609,7 +609,7 @@
               </div>
               <div style="border-left:2px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:10px;">
                 <a class="hv-btn hv-shine" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở bản chạy thử ↗</a>
-                <button type="button" class="hv-btn-line" onclick="window.__goSlide(10)">Xem video demo (02:30)</button>
+                <button type="button" class="hv-btn-line" onclick="window.__goSlide(10)">Xem video chạy thử (02:30)</button>
               </div>
             </div>
           </div>
@@ -619,10 +619,10 @@
     /* 02 · BÀI TOÁN THỰC TẾ */
     {
       key: 'context', title: 'Bài toán thực tế của TP.HCM năm 2026', part: 'Chặng 1 · Bài toán & Giải pháp', seconds: 50, transition: 'slide',
-      note: 'Bắt đầu từ số liệu thực tế của Thành phố: báo cáo tháng 4/2026 của Sở Nông nghiệp và Môi trường cho 64 dự án cho thấy cát xây dựng và cát san lấp chỉ tự đáp ứng 4%, đất đắp 54%, đá xây dựng 84% nhưng nhiều mỏ lớn có nguy cơ dùng hết công suất cấp phép ngay từ tháng 9. Bốn bài học bên phải chính là cơ sở trực tiếp để CIC thiết kế phần mềm.',
+      note: 'Số liệu tháng 4/2026 của Sở Nông nghiệp và Môi trường cho 64 dự án cho thấy cát xây dựng và cát san lấp mới tự đáp ứng 4%, đất đắp 54%, đá xây dựng 84% nhưng nhiều mỏ lớn có thể dùng hết công suất cấp phép ngay từ tháng 9. Bốn điểm bên phải là căn cứ để chúng tôi thiết kế phần mềm này.',
       html: () => brandFrame('Bài toán thực tế TP.HCM 2026', 2, 1, `
         <div class="hv-lead hv-fx hv-fx-up">
-          <div>64 dự án trọng điểm: thiếu sản lượng, thiếu theo thời điểm và dữ liệu phân tán</div>
+          <div>64 dự án trọng điểm: thiếu sản lượng, thiếu theo thời điểm và dữ liệu nằm phân tán</div>
           <span class="hv-chip hv-chip-o">Số công bố 04/2026</span>
         </div>
         <div class="g2" style="height:680px;">
@@ -650,7 +650,7 @@
             </div>
             <div class="hv-card-soft" style="padding:16px 20px;">
               <p style="font-size:18.5px; color:var(--body); line-height:1.42;">
-                <b>Ví dụ nhu cầu cuối 2026 công bố trên báo chí:</b> Vành đai 3 cần ~870.000 m³ đá; Cao tốc TP.HCM – Mộc Bài cần ~380.000 m³ đá, 1,53 triệu m³ cát san lấp, 2,67 triệu m³ đất đắp.<br/>
+                <b>Ví dụ nhu cầu cuối 2026 đã đăng báo:</b> Vành đai 3 cần khoảng 870.000 m³ đá; Cao tốc TP.HCM – Mộc Bài cần khoảng 380.000 m³ đá, 1,53 triệu m³ cát san lấp, 2,67 triệu m³ đất đắp.<br/>
                 <span style="color:var(--muted); font-size:17px;">Nguồn: Sở Nông nghiệp &amp; Môi trường (09/04/2026); Báo Tuổi Trẻ (10/08 &amp; 25/12/2026).</span>
               </p>
             </div>
@@ -658,10 +658,10 @@
 
           <div style="display:flex; flex-direction:column; gap:18px; justify-content:space-between;">
             ${[
-              ['01', 'var(--bad)', 'Cát gần như phụ thuộc nguồn ngoài Thành phố', 'Phần mềm quản lý cả nguồn ngoài tỉnh, nhập khẩu, nạo vét thu hồi và vật liệu thay thế (cát biển đã rửa, đá nghiền), không chỉ mỏ nội thành.'],
-              ['02', 'var(--orange)', 'Đá thiếu cục bộ theo thời điểm trong năm', 'Nhiều mỏ lớn có thể dùng hết công suất cấp phép ngay từ tháng 9. Hệ thống phải theo dõi công suất cấp phép còn lại theo từng tháng.'],
-              ['03', 'var(--cyan)', 'Dữ liệu cung – cầu hiện nằm ở hai ngành', 'Số liệu mỏ do ngành Nông nghiệp &amp; Môi trường nắm, nhu cầu dự án do Sở Xây dựng tổng hợp. Đưa về một bức tranh chung là giá trị cốt lõi.'],
-              ['04', 'var(--good)', 'Đáp ứng trực tiếp Nghị định 209/2026/NĐ-CP', 'Hỗ trợ địa phương dự báo cung – cầu, đánh giá khả năng đáp ứng cho công trình trọng điểm và xuất báo cáo gửi Bộ Xây dựng.'],
+              ['01', 'var(--bad)', 'Cát gần như phụ thuộc nguồn ngoài Thành phố', 'Phần mềm quản lý cả nguồn ngoài tỉnh, nhập khẩu, nạo vét thu hồi và vật liệu thay thế (cát biển đã rửa, đá nghiền), bên cạnh các mỏ trong Thành phố.'],
+              ['02', 'var(--orange)', 'Đá thiếu theo từng thời điểm trong năm', 'Nhiều mỏ lớn có thể dùng hết công suất cấp phép năm ngay từ tháng 9. Hệ thống cần theo dõi phần công suất còn lại theo từng tháng.'],
+              ['03', 'var(--cyan)', 'Số liệu cung và cầu đang nằm ở hai ngành', 'Số liệu mỏ do ngành Nông nghiệp và Môi trường nắm, nhu cầu công trình do Sở Xây dựng tập hợp. Gom về một đầu mối giúp hai bên đối chiếu nhanh.'],
+              ['04', 'var(--good)', 'Phục vụ báo cáo theo Nghị định 209/2026/NĐ-CP', 'Hỗ trợ dự báo cung – cầu, đánh giá khả năng đáp ứng cho công trình trọng điểm và tổng hợp số liệu gửi Bộ Xây dựng.'],
             ].map(([n, c, t, d], i) => `
               <div class="hv-card hv-fx hv-fx-right" style="--d:${260 + i * 140}ms; padding:20px 26px; border-left:7px solid ${c}; display:flex; gap:18px; align-items:flex-start;">
                 <span style="flex:none; width:44px; height:44px; border-radius:12px; background:${c}; color:#fff; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center;">${n}</span>
@@ -677,53 +677,53 @@
     /* 03 · ĐÁP ỨNG YÊU CẦU CỦA SỞ */
     {
       key: 'requirements', title: 'Đáp ứng 6 nhóm yêu cầu của Sở Xây dựng', part: 'Chặng 1 · Bài toán & Giải pháp', seconds: 45, transition: 'slide',
-      note: 'Bảng đối chiếu 6 yêu cầu cốt lõi của Sở với các màn hình đã hoạt động trong bản chạy thử. Điểm tạo khác biệt của CIC là không dừng ở nhập liệu và báo cáo, mà trả lời ngay câu hỏi điều hành thực chiến ở khung màu đậm bên dưới.',
+      note: 'Bảng này đối chiếu 6 yêu cầu chính của Sở với các màn hình đã làm trong bản chạy thử. Ngoài việc nhập liệu và xuất báo cáo, phần mềm tập trung trả lời thẳng câu hỏi điều hành ở khung dưới cùng.',
       html: () => brandFrame('Đáp ứng yêu cầu Sở Xây dựng', 3, 1, `
         <div class="hv-fx hv-fx-up" style="margin-bottom:20px;">
           <table class="hv-tbl">
             <thead>
               <tr>
                 <th style="width:29%;">Yêu cầu của Sở Xây dựng TP.HCM</th>
-                <th style="width:50%;">Phần mềm CIC đáp ứng trực tiếp bằng</th>
-                <th style="width:21%;">Màn hình minh họa</th>
+                <th style="width:50%;">Chức năng trên phần mềm</th>
+                <th style="width:21%;">Màn hình tương ứng</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><b>1. Dữ liệu tập trung đất, đá, cát</b></td><td>Quản lý thống nhất nguồn cung, công trình trọng điểm, gói thầu và bản đồ tuyến cấp hàng TP.HCM sau sáp nhập.</td><td><span class="hv-chip">Điều hành · Bản đồ</span></td></tr>
-              <tr><td><b>2. Cập nhật khả năng cung ứng</b></td><td>Hồ sơ mỏ, kho, điểm tập kết, nguồn ngoài tỉnh/nhập khẩu: hạn giấy phép, công suất năm, đã khai thác, tồn kho, cam kết ngoài.</td><td><span class="hv-chip">Nguồn cung</span></td></tr>
-              <tr><td><b>3. Theo dõi nhu cầu theo tiến độ</b></td><td>Kế hoạch tháng so với thực nhận; nhập/xuất Excel; kéo giãn hay rút ngắn tiến độ là nhu cầu các tháng tự dịch và tính lại ngay.</td><td><span class="hv-chip">Nhu cầu dự án</span></td></tr>
-              <tr><td><b>4. Truy xuất nguồn gốc hợp pháp</b></td><td>Phiếu giao gắn mã QR, quy đổi tấn ↔ m³ rời ↔ nguyên khối, đối chiếu 3 phía mỏ xuất – giấy phép – công trình nhận, chặn 5 lỗi.</td><td><span class="hv-chip">Truy xuất QR</span></td></tr>
-              <tr><td><b>5. Dự báo, cảnh báo sớm thiếu hụt</b></td><td>Dự báo 3 – 6 – 12 tháng, thang xanh – vàng – đỏ tùy chỉnh ngưỡng; <b>mỗi cảnh báo ghi rõ nguyên nhân</b> để chuyên viên kiểm chứng.</td><td><span class="hv-chip">Dự báo, cảnh báo</span></td></tr>
-              <tr><td><b>6. Phục vụ điều hành &amp; báo cáo</b></td><td>Thử tình huống giả định, đề xuất nguồn bù theo khoảng cách &amp; ưu tiên, tách quyền lập/duyệt, xuất Excel 4 báo cáo &amp; bản in.</td><td><span class="hv-chip hv-chip-o">Tình huống · Báo cáo</span></td></tr>
+              <tr><td><b>1. Dữ liệu tập trung đất, đá, cát</b></td><td>Quản lý chung nguồn cung, công trình trọng điểm, gói thầu và bản đồ tuyến cấp hàng TP.HCM sau sáp nhập.</td><td><span class="hv-chip">Điều hành · Bản đồ</span></td></tr>
+              <tr><td><b>2. Cập nhật khả năng cung ứng</b></td><td>Hồ sơ mỏ, kho, điểm tập kết, nguồn ngoài tỉnh, nhập khẩu: hạn giấy phép, công suất năm, đã khai thác, tồn kho, lượng cam kết ngoài.</td><td><span class="hv-chip">Nguồn cung</span></td></tr>
+              <tr><td><b>3. Theo dõi nhu cầu theo tiến độ</b></td><td>Kế hoạch tháng so với thực nhận; nhập/xuất Excel; tiến độ rút ngắn hay kéo dài thì nhu cầu các tháng tự dịch và tính lại.</td><td><span class="hv-chip">Nhu cầu dự án</span></td></tr>
+              <tr><td><b>4. Truy xuất nguồn gốc hợp pháp</b></td><td>Phiếu giao có mã QR, quy đổi tấn ↔ m³ rời ↔ nguyên khối, đối chiếu mỏ xuất – giấy phép – công trình nhận, phát hiện 5 loại bất thường.</td><td><span class="hv-chip">Truy xuất QR</span></td></tr>
+              <tr><td><b>5. Dự báo, cảnh báo sớm thiếu hụt</b></td><td>Dự báo 3 – 6 – 12 tháng, thang xanh – vàng – đỏ tùy chỉnh ngưỡng; <b>mỗi cảnh báo ghi rõ lý do</b> để chuyên viên kiểm tra lại.</td><td><span class="hv-chip">Dự báo, cảnh báo</span></td></tr>
+              <tr><td><b>6. Phục vụ điều hành và báo cáo</b></td><td>Thử tình huống giả định, gợi ý nguồn bù theo cự ly và mức ưu tiên, tách quyền lập/duyệt, xuất Excel 4 báo cáo và bản in.</td><td><span class="hv-chip hv-chip-o">Tình huống · Báo cáo</span></td></tr>
             </tbody>
           </table>
         </div>
         <div class="hv-fx hv-fx-zoom" style="--d:350ms; background:linear-gradient(120deg, #131B32 0%, #1F2E52 100%); color:#fff; border-radius:22px; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; gap:30px; box-shadow:0 24px 48px -28px rgba(19,27,50,.8);">
           <div>
-            <div style="font-size:16px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--amber); margin-bottom:6px;">Điểm nhấn tạo khác biệt cho lãnh đạo điều hành</div>
+            <div style="font-size:16px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--amber); margin-bottom:6px;">Câu hỏi điều hành phần mềm trả lời được</div>
             <div style="font-size:26px; font-weight:700; line-height:1.32;">“Nếu mỏ đá A1 phải dừng 30 ngày, công trình nào thiếu trước, thiếu bao nhiêu m³, và lấy từ nguồn nào bù mà không lấy vào phần của công trình khác?”</div>
           </div>
-          <a data-native-cursor data-nonav class="hv-btn hv-shine" style="flex:none;" href="../#/tinh-huong" target="_blank" rel="noopener">Thử tình huống ngay ↗</a>
+          <a data-native-cursor data-nonav class="hv-btn hv-shine" style="flex:none;" href="../#/tinh-huong" target="_blank" rel="noopener">Mở màn hình thử ↗</a>
         </div>`)
     },
 
-    /* 04 · AI DÙNG & LUỒNG PHỐI HỢP */
+    /* 04 · AI DÙNG & QUY TRÌNH PHỐI HỢP */
     {
-      key: 'roles', title: 'Phân quyền 6 nhóm vai trò & Luồng khép kín', part: 'Chặng 1 · Bài toán & Giải pháp', seconds: 45, transition: 'slide',
-      note: 'Hệ thống phân tách rõ 6 vai trò để bảo mật số liệu kinh doanh của từng đơn vị nhưng vẫn đảm bảo Sở nhìn toàn cảnh Thành phố. Đặc biệt, chu trình 6 bước khép kín đưa số liệu thực nhận từ quét QR tại công trường quay ngược lại cập nhật tồn kho và dự báo kỳ sau.',
-      html: () => brandFrame('Mô hình vai trò & Luồng phối hợp', 4, 1, `
+      key: 'roles', title: '6 nhóm người dùng và quy trình phối hợp', part: 'Chặng 1 · Bài toán & Giải pháp', seconds: 45, transition: 'slide',
+      note: 'Phần mềm chia 6 nhóm vai trò. Mỗi đơn vị chỉ xem và cập nhật phần dữ liệu thuộc phạm vi của mình, còn Sở xem toàn bộ Thành phố. Số liệu thực nhận quét mã QR tại công trường sẽ quay lại cập nhật tồn tại chỗ và kỳ dự báo tiếp theo.',
+      html: () => brandFrame('Người dùng & Quy trình phối hợp', 4, 1, `
         <div class="hv-lead hv-fx hv-fx-up">
-          <div>Mỗi đơn vị chỉ thấy phần dữ liệu của mình — Sở Xây dựng nắm bức tranh toàn Thành phố</div>
-          <span class="hv-chip hv-chip-o">6 vai trò phân tách</span>
+          <div>Mỗi đơn vị chỉ thấy phần dữ liệu của mình, Sở Xây dựng xem toàn bộ Thành phố</div>
+          <span class="hv-chip hv-chip-o">6 vai trò riêng biệt</span>
         </div>
         <div class="g3" style="margin-bottom:24px;">
           ${[
-            ['Lãnh đạo Sở / Thành phố', 'Toàn cảnh', 'hv-chip-o', 'Xem bảng điều hành, cảnh báo trọng điểm, phê duyệt phương án điều phối giữa nguồn và công trình.'],
-            ['Chuyên viên Sở Xây dựng', 'Điều phối', 'hv-chip-o', 'Kiểm tra chốt số liệu, phân tích cảnh báo, chạy kịch bản giả định, lập phương án trình duyệt, xuất báo cáo.'],
-            ['Chủ đầu tư / Ban QLDA', 'Theo dự án', 'hv-chip-g', 'Đăng ký nhu cầu tháng (hoặc nhập Excel), cập nhật tiến độ thi công, theo dõi cảnh báo riêng dự án mình.'],
-            ['Nhà thầu thi công', 'Công trường', 'hv-chip-g', 'Quét mã QR phiếu giao bằng điện thoại tại cổng công trường để xác nhận khối lượng thực nhận.'],
-            ['Chủ mỏ, kho, tập kết', 'Theo nguồn', 'hv-chip-w', 'Cập nhật năng lực khai thác, tồn kho, lượng cam kết ngoài và lập phiếu giao vật liệu kèm mã QR.'],
-            ['Cơ quan phối hợp', 'Liên ngành', 'hv-chip', 'Ngành Nông nghiệp &amp; Môi trường, Giao thông, tỉnh bạn đối chiếu giấy phép, bản đồ, truy xuất và báo cáo.'],
+            ['Lãnh đạo Sở / Thành phố', 'Toàn bộ', 'hv-chip-o', 'Xem tình hình chung, danh sách cảnh báo và duyệt phương án điều phối giữa các nguồn và công trình.'],
+            ['Chuyên viên Sở Xây dựng', 'Điều phối', 'hv-chip-o', 'Kiểm tra số liệu, xử lý cảnh báo, chạy thử tình huống, lập phương án trình duyệt và xuất báo cáo.'],
+            ['Chủ đầu tư / Ban QLDA', 'Theo dự án', 'hv-chip-g', 'Đăng ký nhu cầu tháng (hoặc nhập từ Excel), cập nhật tiến độ và theo dõi cảnh báo riêng dự án mình.'],
+            ['Nhà thầu thi công', 'Công trường', 'hv-chip-g', 'Quét mã QR phiếu giao trên điện thoại tại công trường để xác nhận khối lượng thực nhận.'],
+            ['Chủ mỏ, kho, tập kết', 'Theo nguồn', 'hv-chip-w', 'Cập nhật sản lượng tháng, tồn kho, lượng cam kết ngoài và lập phiếu giao vật liệu kèm mã QR.'],
+            ['Cơ quan phối hợp', 'Liên ngành', 'hv-chip', 'Ngành Nông nghiệp và Môi trường, Giao thông, tỉnh bạn xem bản đồ, giấy phép, truy xuất và đối chiếu số liệu.'],
           ].map(([t, tag, cls, d], i) => `
             <div class="hv-card hv-fx hv-fx-up" style="--d:${120 + i * 90}ms; padding:20px 24px;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
@@ -735,15 +735,15 @@
         </div>
 
         <div class="hv-fx hv-fx-fade" style="--d:680ms;">
-          <div style="font-size:18px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:1.4px; margin-bottom:12px;">Chu trình vận hành khép kín 6 bước</div>
+          <div style="font-size:18px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:1.4px; margin-bottom:12px;">Quy trình làm việc 6 bước</div>
           <div class="flow-6">
             ${[
-              ['1', 'Khai báo cung – cầu', 'Mỏ cập nhật năng lực; Chủ đầu tư gửi nhu cầu tháng.'],
-              ['2', 'Sở rà soát, chốt số', 'Chuyên viên kiểm tra thay đổi và xác nhận số liệu.'],
-              ['3', 'Tự động cân đối', 'So cung – cầu từng tháng, chỉ rõ công trình sắp thiếu.'],
-              ['4', 'Thử & duyệt điều phối', 'Chạy kịch bản, chọn nguồn bù trình Lãnh đạo duyệt.'],
-              ['5', 'Giao nhận mã QR', 'Mỏ lập phiếu QR; công trình quét đối chiếu 3 phía.'],
-              ['6', 'Cập nhật dự báo', 'Số thực nhận cộng tồn công trường, làm chuẩn kỳ sau.'],
+              ['1', 'Khai báo cung – cầu', 'Chủ mỏ nhập khả năng cấp; Chủ đầu tư gửi nhu cầu tháng.'],
+              ['2', 'Sở rà soát, chốt số', 'Chuyên viên kiểm tra phần thay đổi và xác nhận số liệu.'],
+              ['3', 'So cung với cầu', 'Phần mềm tính từng tháng, chỉ rõ công trình sắp thiếu.'],
+              ['4', 'Lập & duyệt điều phối', 'Thử tình huống, chọn nguồn bù trình Lãnh đạo duyệt.'],
+              ['5', 'Giao nhận mã QR', 'Mỏ lập phiếu QR; công trình quét để đối chiếu 3 phía.'],
+              ['6', 'Cập nhật dự báo', 'Số thực nhận cộng vào tồn công trường cho kỳ sau.'],
             ].map(([n, t, d], i) => `
               <div class="flow-card" style="${i === 5 ? 'border-color:var(--orange); background:var(--soft);' : ''}">
                 <div class="flow-num" style="${i === 5 ? 'background:var(--grad);' : ''}">${n}</div>
@@ -754,25 +754,25 @@
         </div>`)
     },
 
-    /* 05 · DEMO 1: BẢNG ĐIỀU HÀNH (VIDEO 1) */
+    /* 05 · MÀN HÌNH 1: BẢNG ĐIỀU HÀNH (VIDEO 1) */
     {
-      key: 'demo-dashboard', title: 'Demo 1 – Bảng điều hành lãnh đạo & Cảnh báo sớm', part: 'Chặng 2 · Trình diễn thực tế', seconds: 55, transition: 'slide',
-      note: 'Bước vào Chặng 2 – Trình diễn thực tế. Màn hình Bảng điều hành giúp Lãnh đạo nắm toàn cảnh trong 10 giây: mức đáp ứng 4 nhóm vật liệu, biểu đồ cung–cầu 3/6/12 tháng, danh sách công trình rủi ro nhất và danh mục việc cần xử lý ngay. Mời anh/chị xem đoạn video có thuyết minh tiếng Việt dài 32 giây minh họa Bảng điều hành và Bản đồ cung ứng.',
-      html: () => brandFrame('Demo 1 · Bảng điều hành lãnh đạo', 5, 2, `
+      key: 'demo-dashboard', title: 'Màn hình 1: Bảng điều hành và cảnh báo sớm', part: 'Chặng 2 · Chạy thử phần mềm', seconds: 55, transition: 'slide',
+      note: 'Sang phần chạy thử thực tế. Khi mở Bảng điều hành, lãnh đạo xem ngay được 4 nhóm vật liệu, biểu đồ cung cầu theo tháng, danh sách công trình rủi ro nhất và danh mục việc cần xử lý trong ngày. Mời anh chị xem đoạn video 32 giây có thuyết minh về Bảng điều hành và Bản đồ.',
+      html: () => brandFrame('1 · Bảng điều hành lãnh đạo', 5, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div class="hv-card hv-fx hv-fx-left">
-              <h3 class="hv-h3">Nắm toàn cảnh trong 10 giây</h3>
+              <h3 class="hv-h3">Tình hình chung trên một màn hình</h3>
               <ul class="hv-list">
-                <li class="hv-bullet b-red"><span><b>4 thẻ nhóm vật liệu:</b> Cát san lấp cảnh báo đỏ (77%), Cát XD &amp; Đất đắp vàng (95%), Đá xây dựng đủ (100% nếu điều phối tốt).</span></li>
-                <li class="hv-bullet"><span><b>Biểu đồ theo tháng:</b> đổi nhanh kỳ 3 – 6 – 12 tháng, thấy rõ thời điểm cầu vượt cung.</span></li>
-                <li class="hv-bullet b-orange"><span><b>Công trình rủi ro nhất:</b> xếp thứ tự theo mức nghiêm trọng, tháng bắt đầu thiếu và lượng thiếu cả kỳ.</span></li>
-                <li class="hv-bullet b-green"><span><b>Việc cần xử lý hôm nay:</b> bấm thẳng vào phiếu bất thường, giấy phép sắp hết hạn, nguồn chậm cập nhật.</span></li>
+                <li class="hv-bullet b-red"><span><b>4 thẻ vật liệu:</b> Cát san lấp báo đỏ (77%), Cát XD và Đất đắp màu vàng (95%), Đá xây dựng đủ (100% nếu điều phối tốt).</span></li>
+                <li class="hv-bullet"><span><b>Biểu đồ theo tháng:</b> đổi kỳ 3 – 6 – 12 tháng để xem tháng nào nhu cầu bắt đầu vượt khả năng cấp.</span></li>
+                <li class="hv-bullet b-orange"><span><b>Công trình rủi ro nhất:</b> xếp theo mức độ thiếu, tháng bắt đầu thiếu và khối lượng thiếu cả kỳ.</span></li>
+                <li class="hv-bullet b-green"><span><b>Việc cần xử lý:</b> bấm thẳng vào phiếu bất thường, giấy phép sắp hết hạn hoặc nguồn chậm cập nhật.</span></li>
               </ul>
             </div>
             <div class="hv-card-soft hv-fx hv-fx-up" style="--d:240ms; border-left:6px solid var(--orange);">
               <p style="font-size:19px; color:var(--body); line-height:1.42;">
-                <b>Minh bạch số liệu:</b> Bảng <i>Bối cảnh TP.HCM năm 2026</i> (64 dự án) hiển thị tách biệt hoàn toàn với số minh họa theo tháng.
+                <b>Tách riêng số thật và số minh họa:</b> Bảng <i>Bối cảnh TP.HCM năm 2026</i> (64 dự án) đặt riêng ở góc phải để tiện đối chiếu.
               </p>
             </div>
             <div class="hv-fx hv-fx-up" style="--d:360ms; display:flex; gap:14px;" data-native-cursor data-nonav>
@@ -781,25 +781,25 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 1: Bảng điều hành &amp; Bản đồ cung ứng TP.HCM (00:32)', 'HD · Có tiếng Việt', './img/dieu-hanh.png', './video/clip-1-dieu-hanh-ban-do.mp4', 'Bấm nút Phát để xem thao tác thật kèm thuyết minh &amp; phụ đề tiếng Việt', '<span class="hv-chip hv-chip-w" style="font-size:15px; padding:4px 12px;">Dữ liệu minh họa</span>')}
+            ${videoBox('Video 1: Bảng điều hành và Bản đồ TP.HCM (00:32)', 'HD · Có tiếng Việt', './img/dieu-hanh.png', './video/clip-1-dieu-hanh-ban-do.mp4', 'Bấm nút Phát để xem thao tác kèm thuyết minh tiếng Việt', '<span class="hv-chip hv-chip-w" style="font-size:15px; padding:4px 12px;">Dữ liệu minh họa</span>')}
           </div>
         </div>`)
     },
 
-    /* 06 · DEMO 2: BẢN ĐỒ CUNG ỨNG */
+    /* 06 · MÀN HÌNH 2: BẢN ĐỒ CUNG ỨNG */
     {
-      key: 'demo-map', title: 'Demo 2 – Bản đồ cung ứng TP.HCM sau sáp nhập', part: 'Chặng 2 · Trình diễn thực tế', seconds: 45, transition: 'slide',
-      note: 'Bản đồ cung ứng đặt toàn bộ mỏ, kho, điểm tập kết và công trình trọng điểm trên địa giới TP.HCM sau sáp nhập. Bản đồ sử dụng dữ liệu ranh giới hành chính nội bộ, không phụ thuộc bản đồ bên ngoài nên chạy ổn định ngay cả khi mất Internet.',
-      html: () => brandFrame('Demo 2 · Bản đồ cung ứng TP.HCM', 6, 2, `
+      key: 'demo-map', title: 'Màn hình 2: Bản đồ cung ứng TP.HCM sau sáp nhập', part: 'Chặng 2 · Chạy thử phần mềm', seconds: 45, transition: 'slide',
+      note: 'Bản đồ đặt toàn bộ mỏ, kho, điểm tập kết và công trình trên cùng ranh giới TP.HCM sau sáp nhập. Dữ liệu ranh giới được đóng gói sẵn trong phần mềm, không gọi bản đồ nền bên ngoài nên chạy bình thường kể cả khi mất mạng.',
+      html: () => brandFrame('2 · Bản đồ cung ứng TP.HCM', 6, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div class="hv-card hv-fx hv-fx-left">
-              <h3 class="hv-h3">Truy vấn 2 chiều ngay trên bản đồ</h3>
+              <h3 class="hv-h3">Tra cứu 2 chiều ngay trên bản đồ</h3>
               <ul class="hv-list">
-                <li class="hv-bullet"><span><b>Chọn công trình (như Vành đai 3):</b> hiện ngay tuyến nối tới từng nguồn cung (nét dày theo khối lượng) và <b>số ngày đủ dùng tại công trường</b>.</span></li>
-                <li class="hv-bullet b-orange"><span><b>Chọn mỏ / kho / bãi tập kết:</b> xem đang cấp cho dự án nào và thời điểm dự kiến dùng hết công suất năm.</span></li>
-                <li class="hv-bullet"><span><b>Lọc riêng từng vật liệu:</b> tách mạng lưới Đá, Cát xây dựng, Cát san lấp, Đất đắp.</span></li>
-                <li class="hv-bullet b-green"><span><b>Dữ liệu nội bộ &amp; chạy ngoại tuyến:</b> ranh giới 34 tỉnh/thành sau sáp nhập tích hợp sẵn, không phụ thuộc dịch vụ bên ngoài.</span></li>
+                <li class="hv-bullet"><span><b>Bấm vào công trình (như Vành đai 3):</b> hiện tuyến nối tới từng nguồn cấp (nét dày theo khối lượng) và <b>số ngày đủ dùng tại chỗ</b>.</span></li>
+                <li class="hv-bullet b-orange"><span><b>Bấm vào mỏ, kho, bãi tập kết:</b> xem đang cấp cho công trình nào và tháng dự kiến hết công suất năm.</span></li>
+                <li class="hv-bullet"><span><b>Lọc theo từng vật liệu:</b> tách riêng mạng lưới Đá, Cát xây dựng, Cát san lấp hoặc Đất đắp.</span></li>
+                <li class="hv-bullet b-green"><span><b>Dùng ranh giới riêng, không cần mạng:</b> đóng gói sẵn ranh giới 34 tỉnh/thành sau sáp nhập trong phần mềm.</span></li>
               </ul>
             </div>
             <div class="hv-fx hv-fx-up" style="--d:280ms; display:flex; gap:14px;" data-native-cursor data-nonav>
@@ -811,7 +811,7 @@
             <div class="hv-media" data-native-cursor data-nonav>
               <div class="hv-media-top">
                 <span class="hv-dots"><i style="background:#f87171;"></i><i style="background:#fbbf24;"></i><i style="background:#4ade80;"></i></span>
-                <span style="font-weight:700;">Ảnh thực tế: Chọn Vành đai 3 hiển thị tuyến cấp &amp; tồn tại chỗ</span>
+                <span style="font-weight:700;">Ảnh thực tế: Chọn Vành đai 3 xem nguồn cấp và tồn tại công trường</span>
                 <span style="opacity:.78;">36 điểm</span>
               </div>
               <div class="hv-media-stage">
@@ -819,32 +819,32 @@
               </div>
               <div class="hv-media-bot">
                 <span>Màu ghim: Xanh (đủ) · Vàng (theo dõi) · Đỏ (thiếu nghiêm trọng)</span>
-                <span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Tự chủ bản đồ offline</span>
+                <span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Chạy không cần mạng</span>
               </div>
             </div>
           </div>
         </div>`)
     },
 
-    /* 07 · DEMO 3: NGUỒN CUNG & NHU CẦU (VIDEO 2) */
+    /* 07 · MÀN HÌNH 3: NGUỒN CUNG & NHU CẦU (VIDEO 2) */
     {
-      key: 'demo-supply-demand', title: 'Demo 3 – Quản lý Nguồn cung & Nhu cầu dự án', part: 'Chặng 2 · Trình diễn thực tế', seconds: 55, transition: 'slide',
-      note: 'Video 2 minh họa hai trụ cột dữ liệu: trước hết là hồ sơ Nguồn cung với cảnh báo Mỏ đá A1 sẽ hết công suất cấp phép vào tháng 9/2027; tiếp theo đổi sang vai Chủ đầu tư (Ban Giao thông) để thấy phân quyền kín theo đơn vị, rút ngắn tiến độ Cao tốc Mộc Bài 2 tháng và gửi Sở — lập tức số liệu tổng hợp và việc chờ kiểm tra ở bảng điều hành của Sở cập nhật theo.',
-      html: () => brandFrame('Demo 3 · Nguồn cung & Nhu cầu dự án', 7, 2, `
+      key: 'demo-supply-demand', title: 'Màn hình 3: Quản lý Nguồn cung và Nhu cầu dự án', part: 'Chặng 2 · Chạy thử phần mềm', seconds: 55, transition: 'slide',
+      note: 'Video 2 cho thấy hai phần dữ liệu gốc: trước hết là hồ sơ nguồn cung với cảnh báo Mỏ đá A1 sẽ dùng hết công suất năm từ tháng 9/2027; tiếp theo đổi sang vai Chủ đầu tư là Ban Giao thông, rút ngắn tiến độ Cao tốc Mộc Bài 2 tháng rồi gửi Sở, bảng điều hành của Sở cập nhật ngay số liệu mới và báo có việc chờ kiểm tra.',
+      html: () => brandFrame('3 · Nguồn cung & Nhu cầu dự án', 7, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div class="hv-card hv-fx hv-fx-left" style="padding:22px 26px;">
               <h3 class="hv-h3">1. Quản lý đủ 7 loại nguồn cung</h3>
               <ul class="hv-list" style="gap:11px;">
-                <li class="hv-bullet"><span>Mỏ nội thành, kho, điểm tập kết, nguồn ngoài tỉnh, nhập khẩu, nạo vét thu hồi và vật liệu thay thế.</span></li>
-                <li class="hv-bullet b-orange"><span>Tự động báo <b>tháng hết công suất cấp phép năm</b> (Mỏ A1 hết từ tháng 9/2027) và loại trừ mỏ hết hạn giấy phép.</span></li>
+                <li class="hv-bullet"><span>Mỏ trong Thành phố, kho, điểm tập kết, nguồn ngoài tỉnh, nhập khẩu, nạo vét thu hồi và vật liệu thay thế.</span></li>
+                <li class="hv-bullet b-orange"><span>Tự tính <b>tháng dùng hết công suất cấp phép năm</b> (Mỏ A1 hết từ tháng 9/2027) và loại mỏ hết phép khỏi dự báo.</span></li>
               </ul>
             </div>
             <div class="hv-card hv-fx hv-fx-left" style="--d:180ms; padding:22px 26px;">
-              <h3 class="hv-h3">2. Nhu cầu gắn tiến độ &amp; Nhập Excel</h3>
+              <h3 class="hv-h3">2. Nhu cầu theo tiến độ và nhập Excel</h3>
               <ul class="hv-list" style="gap:11px;">
-                <li class="hv-bullet b-green"><span>Nhập/xuất kế hoạch tháng bằng <b>Excel (.xlsx)</b>, tự kiểm tra lỗi từng dòng trước khi ghi nhận.</span></li>
-                <li class="hv-bullet b-green"><span>Rút ngắn/kéo dài tiến độ (Cao tốc Mộc Bài) → khối lượng tự dịch theo và đồng bộ tức thời về Sở.</span></li>
+                <li class="hv-bullet b-green"><span>Nhập và xuất kế hoạch tháng bằng <b>file Excel (.xlsx)</b>, kiểm tra lỗi từng dòng trước khi lưu.</span></li>
+                <li class="hv-bullet b-green"><span>Rút ngắn hoặc kéo dài tiến độ (như Cao tốc Mộc Bài), khối lượng các tháng tự dịch và gửi Sở kiểm tra.</span></li>
               </ul>
             </div>
             <div class="hv-fx hv-fx-up" style="--d:320ms; display:flex; gap:14px;" data-native-cursor data-nonav>
@@ -853,28 +853,28 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 2: Mỏ A1 hết công suất → Chủ đầu tư đổi tiến độ Mộc Bài (00:31)', 'HD · Có tiếng Việt', './img/nguon-cung.png', './video/clip-2-nguon-nhu-cau.mp4', 'Chủ đầu tư chỉ thấy dự án của mình; mọi điều chỉnh gắn cờ "Chờ Sở kiểm tra"', '<span class="hv-chip hv-chip-o" style="font-size:15px; padding:4px 12px;">Liên thông tức thời</span>')}
+            ${videoBox('Video 2: Mỏ A1 hết công suất → Chủ đầu tư đổi tiến độ Mộc Bài (00:31)', 'HD · Có tiếng Việt', './img/nguon-cung.png', './video/clip-2-nguon-nhu-cau.mp4', 'Chủ đầu tư chỉ thấy dự án của mình; mọi sửa đổi đánh dấu "Chờ Sở kiểm tra"', '<span class="hv-chip hv-chip-o" style="font-size:15px; padding:4px 12px;">Cập nhật ngay về Sở</span>')}
           </div>
         </div>`)
     },
 
-    /* 08 · DEMO 4: THỬ TÌNH HUỐNG & ĐIỀU PHỐI (VIDEO 3 – ĐIỂM NHẤN) */
+    /* 08 · MÀN HÌNH 4: THỬ TÌNH HUỐNG & ĐIỀU PHỐI (VIDEO 3) */
     {
-      key: 'demo-scenario', title: 'Demo 4 (Điểm nhấn) – Thử tình huống & Điều phối', part: 'Chặng 2 · Trình diễn thực tế', seconds: 65, transition: 'zoom',
-      note: 'Đây là màn hình ăn điểm nhất của hệ thống. Thay vì đợi công trình đứng máy mới xử lý, chuyên viên chủ động thử kịch bản "Mỏ đá A1 dừng 30 ngày": phần mềm xếp hạng công trình bị thiếu trước, đề xuất nguồn bù gần nhất còn dư mà không đụng vào phần của công trình khác, rồi tách bạch quy trình Chuyên viên lập – Lãnh đạo Sở phê duyệt.',
-      html: () => brandFrame('Demo 4 · Thử tình huống & Điều phối', 8, 2, `
+      key: 'demo-scenario', title: 'Màn hình 4: Thử tình huống và điều phối', part: 'Chặng 2 · Chạy thử phần mềm', seconds: 65, transition: 'zoom',
+      note: 'Đây là màn hình quan trọng nhất để hỗ trợ điều hành. Chuyên viên có thể thử trước tình huống Mỏ đá A1 dừng 30 ngày: phần mềm xếp công trình nào thiếu trước, tính lượng thiếu thêm, gợi ý nguồn bù gần nhất còn dư mà không lấy vào phần của công trình khác, rồi Chuyên viên lập phương án để Lãnh đạo Sở duyệt.',
+      html: () => brandFrame('4 · Thử tình huống & Điều phối', 8, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div class="hv-fx hv-fx-up">
-              <span class="hv-kicker"><span class="hv-kicker-dot"></span>Điểm nhấn điều hành</span>
+              <span class="hv-kicker"><span class="hv-kicker-dot"></span>Trọng tâm điều hành</span>
             </div>
             <div class="hv-card hv-fx hv-fx-left" style="--d:140ms;">
-              <h3 class="hv-h3">4 bước xử lý khủng hoảng nguồn cung</h3>
+              <h3 class="hv-h3">4 bước xử lý khi một nguồn gặp sự cố</h3>
               <ul class="hv-list">
-                <li class="hv-bullet b-red"><span><b>Đặt giả định:</b> chọn <i>“Mỏ đá A1 dừng 30 ngày từ tháng 4/2027”</i> (có thể ghép nhiều kịch bản cùng lúc).</span></li>
-                <li class="hv-bullet b-orange"><span><b>Xếp hạng tác động:</b> báo ngay 3 công trình thiếu trước (Vành đai 3, Mộc Bài, Vành đai 2) và lượng thiếu thêm 44 nghìn m³.</span></li>
-                <li class="hv-bullet"><span><b>Đề xuất nguồn bù an toàn:</b> chọn Kho đá K1 (25 km), bù đủ 100% cho Vành đai 3 <b>không ảnh hưởng công trình khác</b>.</span></li>
-                <li class="hv-bullet b-green"><span><b>Tách thẩm quyền duyệt:</b> Chuyên viên lập phương án trình duyệt; chỉ vai <b>Lãnh đạo Sở</b> bấm Duyệt mới tính vào dự báo.</span></li>
+                <li class="hv-bullet b-red"><span><b>Đặt tình huống:</b> chọn <i>“Mỏ đá A1 dừng 30 ngày từ tháng 4/2027”</i> (ghép được nhiều giả định cùng lúc).</span></li>
+                <li class="hv-bullet b-orange"><span><b>Xem tác động:</b> liệt kê 3 công trình thiếu trước (Vành đai 3, Mộc Bài, Vành đai 2) và lượng thiếu thêm 44 nghìn m³.</span></li>
+                <li class="hv-bullet"><span><b>Tìm nguồn bù:</b> gợi ý Kho đá K1 (cách 25 km), bù đủ 100% cho Vành đai 3 mà <b>không lấy phần của công trình khác</b>.</span></li>
+                <li class="hv-bullet b-green"><span><b>Tách quyền lập và duyệt:</b> Chuyên viên lập phương án trình duyệt; chỉ vai <b>Lãnh đạo Sở</b> bấm Duyệt mới tính vào dự báo.</span></li>
               </ul>
             </div>
             <div class="hv-fx hv-fx-up" style="--d:320ms;" data-native-cursor data-nonav>
@@ -882,31 +882,31 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 3: Mỏ A1 dừng 30 ngày → Tìm nguồn bù → Lãnh đạo duyệt (00:30)', 'HD · Có tiếng Việt', './img/tinh-huong.png', './video/clip-3-tinh-huong-dieu-phoi.mp4', 'Quyết định cuối cùng luôn do người có thẩm quyền phê duyệt', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Kiểm soát thẩm quyền</span>')}
+            ${videoBox('Video 3: Mỏ A1 dừng 30 ngày → Tìm nguồn bù → Lãnh đạo duyệt (00:30)', 'HD · Có tiếng Việt', './img/tinh-huong.png', './video/clip-3-tinh-huong-dieu-phoi.mp4', 'Quyết định cuối cùng do Lãnh đạo Sở xem xét và phê duyệt', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Chuyên viên lập, Lãnh đạo duyệt</span>')}
           </div>
         </div>`)
     },
 
-    /* 09 · DEMO 5: TRUY XUẤT NGUỒN GỐC QR (VIDEO 4) */
+    /* 09 · MÀN HÌNH 5: TRUY XUẤT NGUỒN GỐC QR (VIDEO 4) */
     {
-      key: 'demo-trace', title: 'Demo 5 – Truy xuất nguồn gốc mã QR & 5 bất thường', part: 'Chặng 2 · Trình diễn thực tế', seconds: 60, transition: 'slide',
-      note: 'Để giải bài toán truy xuất nguồn gốc hợp pháp: mỗi chuyến xe có phiếu gắn mã QR, tự động đối chiếu 3 phía mỏ xuất – giấy phép – công trình nhận và phát hiện 5 loại bất thường. Video cũng minh họa trọn vòng đời từ lúc Chủ mỏ nhập 30 tấn đá (tự quy đổi 20 m³ rời) sinh mã QR đến khi Nhà thầu quét xác nhận nhận hàng và khóa phiếu không cho quay vòng.',
-      html: () => brandFrame('Demo 5 · Truy xuất nguồn gốc QR', 9, 2, `
+      key: 'demo-trace', title: 'Màn hình 5: Truy xuất nguồn gốc mã QR và 5 bất thường', part: 'Chặng 2 · Chạy thử phần mềm', seconds: 60, transition: 'slide',
+      note: 'Mỗi chuyến vật liệu có một phiếu gắn mã QR để đối chiếu 3 phía gồm nơi xuất, giấy phép và công trình nhận, tự phát hiện 5 loại bất thường. Video cũng chạy thử từ lúc Chủ mỏ nhập 30 tấn đá (tự quy đổi ra 20 m³ rời) để tạo mã QR, đến khi Nhà thầu quét xác nhận nhận hàng và khóa phiếu không dùng lại được.',
+      html: () => brandFrame('5 · Truy xuất nguồn gốc QR', 9, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:16px;">
             <div class="hv-card hv-fx hv-fx-left" style="padding:22px 26px;">
-              <h3 class="hv-h3">Tự phát hiện đủ 5 loại bất thường</h3>
+              <h3 class="hv-h3">Phát hiện 5 loại bất thường</h3>
               <ul class="hv-list" style="gap:10px;">
                 <li class="hv-bullet b-red"><span><b>Giấy phép hết hạn</b> tại ngày xuất hàng.</span></li>
                 <li class="hv-bullet b-red"><span><b>Xuất vượt công suất</b> được cấp phép trong năm.</span></li>
-                <li class="hv-bullet b-red"><span><b>Nhận nhiều hơn xuất</b> (nghi trộn nguồn không phép).</span></li>
-                <li class="hv-bullet b-red"><span><b>Phiếu dùng nhiều lần</b> (quay vòng phiếu giữa các dự án).</span></li>
-                <li class="hv-bullet b-red"><span><b>Không rõ nguồn gốc</b> (nguồn chưa đăng ký / mã lạ).</span></li>
+                <li class="hv-bullet b-red"><span><b>Nhận nhiều hơn xuất</b> (nghi trộn nguồn bên ngoài).</span></li>
+                <li class="hv-bullet b-red"><span><b>Phiếu dùng nhiều lần</b> (dùng lại phiếu ở công trình khác).</span></li>
+                <li class="hv-bullet b-red"><span><b>Không rõ nguồn gốc</b> (nguồn chưa đăng ký hoặc mã lạ).</span></li>
               </ul>
             </div>
             <div class="hv-card-soft hv-fx hv-fx-up" style="--d:240ms; border-left:6px solid var(--cyan); padding:16px 22px;">
               <p style="font-size:19px; color:var(--body); line-height:1.4;">
-                <b>Sát thực tế công trường:</b> Chủ mỏ nhập <b>30 tấn đá</b> → tự quy đổi chuẩn <b>20 m³ rời</b> và tạo mã QR; Nhà thầu quét bằng camera điện thoại (HTTPS) xác nhận 1 lần duy nhất.
+                <b>Quy đổi đơn vị khi lập phiếu:</b> Chủ mỏ nhập <b>30 tấn đá</b>, phần mềm tự đổi sang <b>20 m³ rời</b> và tạo mã QR; Nhà thầu quét bằng điện thoại để xác nhận một lần duy nhất.
               </p>
             </div>
             <div class="hv-fx hv-fx-up" style="--d:340ms;" data-native-cursor data-nonav>
@@ -914,31 +914,31 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 4: Chuyến hợp lệ → Phiếu quay vòng → Lập phiếu QR → Nhận hàng (00:31)', 'HD · Có tiếng Việt', './img/truy-xuat.png', './video/clip-4-truy-xuat-qr.mp4', 'Quét trực tiếp bằng camera điện thoại (HTTPS) hoặc tra cứu bằng mã phiếu', '<span class="hv-chip hv-chip-r" style="font-size:15px; padding:4px 12px;">Đối chiếu 3 phía</span>')}
+            ${videoBox('Video 4: Chuyến hợp lệ → Phiếu dùng lại → Lập phiếu QR → Nhận hàng (00:31)', 'HD · Có tiếng Việt', './img/truy-xuat.png', './video/clip-4-truy-xuat-qr.mp4', 'Quét trực tiếp bằng camera điện thoại (HTTPS) hoặc gõ mã phiếu', '<span class="hv-chip hv-chip-r" style="font-size:15px; padding:4px 12px;">Đối chiếu 3 phía</span>')}
           </div>
         </div>`)
     },
 
-    /* 10 · DEMO 6: BÁO CÁO & CÀI ĐẶT GIỌNG NÓI (VIDEO 5) */
+    /* 10 · MÀN HÌNH 6: BÁO CÁO & CÀI ĐẶT GIỌNG NÓI (VIDEO 5) */
     {
-      key: 'demo-reports', title: 'Demo 6 – Báo cáo tổng hợp & Tiện ích giọng nói', part: 'Chặng 2 · Trình diễn thực tế', seconds: 45, transition: 'slide',
-      note: 'Bốn báo cáo tổng hợp khớp tuyệt đối 100% với số trên Bảng điều hành, xuất gọn thành một file Excel 4 trang tính và hỗ trợ in chuẩn A4. Màn hình Cài đặt cho phép Sở tự chỉnh ngưỡng cảnh báo đỏ/vàng, kỳ dự báo, giao diện sáng/tối bằng tay hoặc bằng giọng nói tiếng Việt và tiếng Anh có đọc xác nhận.',
-      html: () => brandFrame('Demo 6 · Báo cáo & Cài đặt', 10, 2, `
+      key: 'demo-reports', title: 'Màn hình 6: Báo cáo tổng hợp và Cài đặt', part: 'Chặng 2 · Chạy thử phần mềm', seconds: 45, transition: 'slide',
+      note: 'Bốn bảng báo cáo gồm Cân đối cung cầu, Theo dự án, Cảnh báo và Phiếu bất thường luôn khớp số với Bảng điều hành, xuất ra file Excel 4 trang tính và in khổ A4. Ở mục Cài đặt, Sở tự chỉnh ngưỡng cảnh báo đỏ, vàng, kỳ dự báo và giao diện sáng tối bằng tay hoặc bằng giọng nói tiếng Việt và tiếng Anh.',
+      html: () => brandFrame('6 · Báo cáo & Cài đặt', 10, 2, `
         <div class="g-demo" style="height:100%;">
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div class="hv-card hv-fx hv-fx-left">
-              <h3 class="hv-h3">Bộ 4 báo cáo xuất Excel &amp; In chuẩn</h3>
+              <h3 class="hv-h3">4 báo cáo xuất Excel và bản in</h3>
               <ul class="hv-list">
-                <li class="hv-bullet"><span><b>Cân đối cung – cầu:</b> khớp 100% với 4 thẻ trên Bảng điều hành.</span></li>
-                <li class="hv-bullet"><span><b>Theo dự án:</b> nhu cầu, đã có nguồn, còn thiếu, tỷ lệ đáp ứng.</span></li>
-                <li class="hv-bullet b-orange"><span><b>Cảnh báo chi tiết:</b> tháng thiếu, khả năng bù và nguyên nhân.</span></li>
-                <li class="hv-bullet b-red"><span><b>Phiếu bất thường:</b> danh sách chuyến hàng cần kiểm tra, thanh tra.</span></li>
+                <li class="hv-bullet"><span><b>Cân đối cung – cầu:</b> số liệu khớp hoàn toàn với Bảng điều hành.</span></li>
+                <li class="hv-bullet"><span><b>Theo dự án:</b> nhu cầu, lượng đã có nguồn, còn thiếu và tỷ lệ đáp ứng.</span></li>
+                <li class="hv-bullet b-orange"><span><b>Cảnh báo chi tiết:</b> tháng thiếu, khả năng bù và lý do.</span></li>
+                <li class="hv-bullet b-red"><span><b>Phiếu bất thường:</b> danh sách chuyến hàng cần kiểm tra lại.</span></li>
               </ul>
             </div>
             <div class="hv-card-soft hv-fx hv-fx-up" style="--d:220ms; border-left:6px solid var(--orange);">
-              <b style="font-size:21px; color:var(--navy);">Tùy chỉnh ngưỡng &amp; Giọng nói Việt – Anh</b>
+              <b style="font-size:21px; color:var(--navy);">Cài đặt ngưỡng và lệnh giọng nói</b>
               <p style="font-size:19px; color:var(--body); margin-top:6px; line-height:1.4;">
-                Tự chỉnh ngưỡng đỏ/vàng, kỳ dự báo 3/6/12 tháng, giao diện sáng/tối bằng tay hoặc ra lệnh giọng nói có đọc xác nhận lại.
+                Tự chỉnh ngưỡng đỏ/vàng, kỳ dự báo 3/6/12 tháng, giao diện sáng/tối bằng tay hoặc ra lệnh giọng nói Việt – Anh có đọc xác nhận.
               </p>
             </div>
             <div class="hv-fx hv-fx-up" style="--d:320ms; display:flex; gap:14px;" data-native-cursor data-nonav>
@@ -947,20 +947,20 @@
             </div>
           </div>
           <div class="hv-fx hv-fx-zoom" style="--d:180ms;">
-            ${videoBox('Video 5: 4 báo cáo xuất Excel &amp; Lệnh cài đặt giọng nói Việt – Anh (00:26)', 'HD · Có tiếng Việt', './img/bao-cao.png', './video/clip-5-bao-cao-giong-noi.mp4', '1 nút bấm xuất file Excel đủ 4 trang tính và hỗ trợ in ấn khổ A4', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Khớp số 100%</span>')}
+            ${videoBox('Video 5: 4 bảng báo cáo xuất Excel và cài đặt giọng nói (00:26)', 'HD · Có tiếng Việt', './img/bao-cao.png', './video/clip-5-bao-cao-giong-noi.mp4', 'Xuất file Excel gồm đủ 4 trang tính và hỗ trợ in khổ A4', '<span class="hv-chip hv-chip-g" style="font-size:15px; padding:4px 12px;">Khớp số 100%</span>')}
           </div>
         </div>`)
     },
 
-    /* 11 · VIDEO TỔNG HỢP TRỌN KỊCH BẢN (01:57) */
+    /* 11 · VIDEO CHẠY THỬ TOÀN BỘ (02:30) */
     {
-      key: 'full-video', title: 'Video tổng hợp trọn kịch bản (02:30)', part: 'Chặng 2 · Trình diễn thực tế', seconds: 45, transition: 'fade',
-      note: 'Toàn bộ 5 phân cảnh vừa trình bày được ghép trong một video duy nhất dài 2 phút 30 giây (5,4 MB) kèm thuyết minh tiếng Việt đầy đủ, chạy hoàn toàn ngoại tuyến làm phương án dự phòng nếu mất mạng hoặc gửi kèm hồ sơ cho Lãnh đạo xem nhanh. Anh/chị có thể bấm vào bất kỳ 1 trong 5 mốc bên dưới để nhảy tới đúng phân cảnh.',
-      html: () => brandFrame('Video tổng hợp trọn kịch bản', 11, 2, `
+      key: 'full-video', title: 'Video chạy thử toàn bộ (02:30)', part: 'Chặng 2 · Chạy thử phần mềm', seconds: 45, transition: 'fade',
+      note: 'Cả 5 đoạn video trên được ghép thành một file duy nhất dài 2 phút 30 giây (5,4 MB) có thuyết minh tiếng Việt, dùng để dự phòng khi phòng họp không có mạng hoặc gửi kèm hồ sơ cho Lãnh đạo xem nhanh. Anh chị có thể bấm vào 5 mốc bên dưới để nhảy tới đúng đoạn cần xem.',
+      html: () => brandFrame('Video chạy thử toàn bộ (02:30)', 11, 2, `
         <div style="display:flex; flex-direction:column; height:100%; justify-content:space-between;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
-            <p class="hv-p"><b>Thời lượng 02 phút 30 giây (HD 720p · Có thuyết minh tiếng Việt)</b> — bấm vào 5 mốc để nhảy từng cảnh</p>
-            <a data-native-cursor data-nonav class="hv-btn-navy" href="./video/demo-tong-hop.mp4" download="CIC-Demo-Dieu-phoi-VLXD-TPHCM.mp4">Tải video (.mp4 · 5,4 MB)</a>
+            <p class="hv-p"><b>Thời lượng 02 phút 30 giây (HD 720p, có thuyết minh tiếng Việt).</b> Bấm 5 mốc dưới để nhảy từng đoạn:</p>
+            <a data-native-cursor data-nonav class="hv-btn-navy" href="./video/demo-tong-hop.mp4" download="CIC-Dieu-phoi-VLXD-TPHCM.mp4">Tải video (.mp4 · 5,4 MB)</a>
           </div>
           <div class="hv-media hv-fx hv-fx-zoom" style="max-width:1040px; width:100%; margin:0 auto;" data-native-cursor data-nonav>
             <div class="hv-media-stage">
@@ -977,53 +977,53 @@
         </div>`)
     },
 
-    /* 12 · MINH BẠCH CÁCH TÍNH & PHẠM VI */
+    /* 12 · CÁCH TÍNH & PHẠM VI */
     {
-      key: 'transparency', title: 'Minh bạch nguyên tắc tính & Phạm vi bản chạy thử', part: 'Chặng 3 · Phạm vi & Lộ trình', seconds: 45, transition: 'slide',
-      note: 'Sang Chặng 3 – Phạm vi và Lộ trình. Chúng tôi đặt tính minh bạch lên hàng đầu: bên trái là công thức tính cung–cầu và quy đổi đơn vị mà chuyên viên có thể kiểm chứng bằng tay; bên phải phân định rạch ròi giữa những gì đã chạy thật hôm nay và những gì thuộc lộ trình giai đoạn dùng thật.',
-      html: () => brandFrame('Minh bạch tính toán & Phạm vi', 12, 3, `
+      key: 'transparency', title: 'Cách tính toán và phạm vi bản chạy thử', part: 'Chặng 3 · Phạm vi & Lộ trình', seconds: 45, transition: 'slide',
+      note: 'Sang phần 3 về phạm vi và lộ trình. Bên trái là cách tính cung cầu và quy đổi đơn vị để chuyên viên có thể kiểm tra lại bằng tay. Bên phải tách rõ phần đã chạy được ở bản thử hôm nay và phần sẽ bổ sung ở giai đoạn dùng thật.',
+      html: () => brandFrame('Cách tính toán & Phạm vi', 12, 3, `
         <div class="g2" style="height:100%;">
           <div class="hv-card hv-fx hv-fx-left" style="display:flex; flex-direction:column; justify-content:space-between;">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3 class="hv-h3" style="margin:0;">Nguyên tắc tính toán kiểm chứng được</h3>
-                <span class="hv-chip hv-chip-g" style="font-size:16px;">48 bài kiểm thử đạt</span>
+                <h3 class="hv-h3" style="margin:0;">Cách tính kiểm tra lại được bằng tay</h3>
+                <span class="hv-chip hv-chip-g" style="font-size:16px;">48 kiểm thử đạt</span>
               </div>
               <ul class="hv-list">
                 <li class="hv-bullet"><span><b>Cung khả dụng tháng</b> = Tồn kho + phần nhỏ hơn giữa (Năng lực tháng) và (Công suất giấy phép năm còn lại) − Cam kết ngoài.</span></li>
                 <li class="hv-bullet"><span><b>Thứ tự ưu tiên:</b> khi nguồn thiếu, công trình ưu tiên cao hơn được cấp trước; cùng mức chia theo tỷ lệ. Tồn dư chuyển tháng sau.</span></li>
-                <li class="hv-bullet b-orange"><span><b>Quy đổi đơn vị chuẩn:</b> hiển thị rõ hệ số giữa <i>m³ rời</i>, <i>m³ nguyên khối</i> và <i>tấn</i> để người trong nghề kiểm tra.</span></li>
-                <li class="hv-bullet"><span><b>Dữ liệu rõ nguồn:</b> số 2026 &amp; nhu cầu Vành đai 3, Mộc Bài ghi nguồn báo chí; tên mỏ giả lập gắn nhãn <i>“Minh họa”</i>, không gán lỗi cho doanh nghiệp thật.</span></li>
+                <li class="hv-bullet b-orange"><span><b>Quy đổi đơn vị:</b> hiện rõ bảng hệ số giữa <i>m³ rời</i>, <i>m³ nguyên khối</i> và <i>tấn</i> để kỹ sư dễ kiểm tra.</span></li>
+                <li class="hv-bullet"><span><b>Rõ nguồn dữ liệu:</b> số 2026 và nhu cầu Vành đai 3, Mộc Bài ghi rõ nguồn báo chí; các mỏ giả lập đều ghi nhãn <i>“Minh họa”</i>, không gán lỗi cho doanh nghiệp thật.</span></li>
               </ul>
             </div>
             <div class="hv-card-soft" style="border-left:6px solid var(--navy); padding:15px 20px;">
-              <p style="font-size:19.5px; color:var(--navy);"><b>Không phải “hộp đen”:</b> Mọi cảnh báo đều ghi rõ <i>vì sao xảy ra</i> để chuyên viên Sở đối chiếu.</p>
+              <p style="font-size:19.5px; color:var(--navy);"><b>Kiểm chứng rõ ràng:</b> Mỗi cảnh báo đều nêu rõ <i>vì sao thiếu</i> để chuyên viên Sở đối chiếu lại số liệu.</p>
             </div>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:22px;">
             <div class="hv-card hv-fx hv-fx-right" style="--d:160ms; flex:1; border-top:7px solid var(--good);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3 class="hv-h3" style="margin:0;">Đã hoàn thiện trong bản chạy thử</h3>
-                <span class="hv-chip hv-chip-g" style="font-size:16px;">Đang chạy thật</span>
+                <h3 class="hv-h3" style="margin:0;">Đã có trong bản chạy thử</h3>
+                <span class="hv-chip hv-chip-g" style="font-size:16px;">Đã chạy được</span>
               </div>
               <ul class="hv-list" style="gap:11px;">
-                <li class="hv-bullet b-green"><span>Đủ 9 màn hình nghiệp vụ trên máy tính &amp; điện thoại.</span></li>
-                <li class="hv-bullet b-green"><span>Bản đồ TP.HCM sau sáp nhập tích hợp sẵn, chạy ngoại tuyến.</span></li>
-                <li class="hv-bullet b-green"><span>Thử tình huống giả định, gợi ý nguồn bù, tách quyền lập – duyệt.</span></li>
-                <li class="hv-bullet b-green"><span>Truy xuất QR 3 phía, phát hiện 5 bất thường, nhập/xuất Excel.</span></li>
+                <li class="hv-bullet b-green"><span>Đủ 9 màn hình nghiệp vụ trên máy tính và điện thoại.</span></li>
+                <li class="hv-bullet b-green"><span>Bản đồ TP.HCM sau sáp nhập tích hợp sẵn, chạy không cần mạng.</span></li>
+                <li class="hv-bullet b-green"><span>Thử tình huống giả định, gợi ý nguồn bù, tách quyền lập và duyệt.</span></li>
+                <li class="hv-bullet b-green"><span>Truy xuất QR 3 phía, bắt 5 loại bất thường, nhập và xuất Excel.</span></li>
               </ul>
             </div>
 
             <div class="hv-card hv-fx hv-fx-right" style="--d:320ms; flex:1; border-top:7px solid var(--orange);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                <h3 class="hv-h3" style="margin:0;">Lộ trình bổ sung ở giai đoạn dùng thật</h3>
+                <h3 class="hv-h3" style="margin:0;">Phần bổ sung ở giai đoạn dùng thật</h3>
                 <span class="hv-chip hv-chip-o" style="font-size:16px;">Theo yêu cầu Sở</span>
               </div>
               <ul class="hv-list" style="gap:11px;">
-                <li class="hv-bullet b-orange"><span>Tài khoản đăng nhập thật, phân quyền sâu, cơ sở dữ liệu tập trung &amp; nhật ký kiểm toán.</span></li>
-                <li class="hv-bullet b-orange"><span>Kết nối liên thông dữ liệu với hệ thống của Thành phố và ngành Nông nghiệp &amp; Môi trường.</span></li>
-                <li class="hv-bullet b-orange"><span>Tích hợp trạm cân, định vị xe, ký số văn bản, quản lý giá vật liệu và ứng dụng di động riêng.</span></li>
+                <li class="hv-bullet b-orange"><span>Tài khoản đăng nhập thật, phân quyền theo đơn vị, cơ sở dữ liệu tập trung và nhật ký thay đổi.</span></li>
+                <li class="hv-bullet b-orange"><span>Kết nối dữ liệu với hệ thống của Thành phố và ngành Nông nghiệp và Môi trường.</span></li>
+                <li class="hv-bullet b-orange"><span>Kết nối trạm cân, định vị xe, ký số văn bản, theo dõi giá vật liệu và ứng dụng điện thoại riêng.</span></li>
               </ul>
             </div>
           </div>
@@ -1032,39 +1032,39 @@
 
     /* 13 · HIỆN TRẠNG, ATTT & LỘ TRÌNH TRIỂN KHAI */
     {
-      key: 'roadmap', title: 'Hiện trạng, An toàn thông tin & Lộ trình triển khai', part: 'Chặng 3 · Phạm vi & Lộ trình', seconds: 50, transition: 'slide',
-      note: 'Chúng tôi trình bày thẳng thắn đúng tinh thần Nghị định 224/2026: CIC có nền tảng quản lý dự án đang vận hành thực tế, còn phân hệ vật liệu là phần mở rộng đã có bản chạy thử hoạt động đầy đủ. Về tiến độ: hai giai đoạn đầu phía CIC làm chủ công nghệ nên chỉ cần khoảng 4 đến 6 tuần để chốt yêu cầu và hoàn thiện bản dùng thật; còn giai đoạn thí điểm, kiểm định an toàn thông tin và vận hành chính thức 27 tháng sẽ bám theo lịch phối hợp và kế hoạch thuê dịch vụ của Sở Xây dựng TP.HCM.',
+      key: 'roadmap', title: 'Hiện trạng, An toàn thông tin và Lộ trình triển khai', part: 'Chặng 3 · Phạm vi & Lộ trình', seconds: 50, transition: 'slide',
+      note: 'Chúng tôi nói đúng hiện trạng theo Nghị định 224/2026: CIC có nền tảng quản lý dự án đang vận hành, còn phân hệ vật liệu là phần mở rộng đã có bản chạy thử đủ 9 màn hình. Về tiến độ: hai bước đầu phía CIC làm chủ kỹ thuật nên chỉ mất khoảng 4 đến 6 tuần để chốt yêu cầu và hoàn thiện bản dùng thật; các bước thí điểm, đánh giá an toàn thông tin và thuê dịch vụ 27 tháng sẽ đi theo lịch của Sở Xây dựng TP.HCM.',
       html: () => brandFrame('Hiện trạng, ATTT & Lộ trình triển khai', 13, 3, `
         <div class="g2" style="margin-bottom:24px;">
           <div class="hv-card hv-fx hv-fx-left" style="padding:24px 28px;">
-            <h3 class="hv-h3">Hiện trạng trung thực theo Nghị định 224/2026</h3>
+            <h3 class="hv-h3">Hiện trạng sản phẩm (Nghị định 224/2026)</h3>
             <ul class="hv-list" style="gap:12px;">
               <li class="hv-bullet"><span><b>Nền tảng sẵn có:</b> Công ty CIC có nền tảng quản lý dự án xây dựng đang vận hành thực tế.</span></li>
-              <li class="hv-bullet b-orange"><span><b>Phân hệ vật liệu xây dựng:</b> phần mở rộng chuyên sâu, hiện đã có <b>bản chạy thử đủ 9 màn hình</b> (chưa công bố thương mại đại trà).</span></li>
-              <li class="hv-bullet b-green"><span><b>Sẵn sàng đáp ứng nhanh:</b> chủ động hoàn thiện bản dùng thật trong <b>4–6 tuần</b> ngay sau khi chốt yêu cầu với Sở.</span></li>
+              <li class="hv-bullet b-orange"><span><b>Phân hệ vật liệu xây dựng:</b> là phân hệ mở rộng, hiện đã có <b>bản chạy thử đủ 9 màn hình</b> (chưa công bố bán rộng rãi).</span></li>
+              <li class="hv-bullet b-green"><span><b>Tiến độ phía CIC:</b> hoàn thiện bản dùng thật trong <b>4–6 tuần</b> ngay sau khi chốt danh sách yêu cầu với Sở.</span></li>
             </ul>
           </div>
           <div class="hv-card hv-fx hv-fx-right" style="--d:140ms; padding:24px 28px;">
-            <h3 class="hv-h3">Cam kết An toàn thông tin &amp; Chủ quyền dữ liệu</h3>
+            <h3 class="hv-h3">An toàn thông tin và quản lý dữ liệu</h3>
             <ul class="hv-list" style="gap:12px;">
-              <li class="hv-bullet b-green"><span><b>Máy chủ đặt tại Việt Nam:</b> trung tâm dữ liệu đạt chuẩn, sao lưu tự động và phục hồi nhanh.</span></li>
-              <li class="hv-bullet b-green"><span><b>Phân quyền &amp; lưu vết:</b> kiểm soát chặt đến từng đơn vị/dự án/mỏ, ghi nhận đầy đủ nhật ký thao tác.</span></li>
-              <li class="hv-bullet b-green"><span><b>Dữ liệu thuộc về Sở Xây dựng TP.HCM:</b> cam kết bàn giao nguyên vẹn 100% khi kết thúc thời hạn thuê.</span></li>
+              <li class="hv-bullet b-green"><span><b>Máy chủ đặt tại Việt Nam:</b> trung tâm dữ liệu trong nước, sao lưu định kỳ.</span></li>
+              <li class="hv-bullet b-green"><span><b>Phân quyền và lưu vết:</b> tách quyền đến từng đơn vị, dự án, mỏ; lưu đầy đủ lịch sử chỉnh sửa số liệu.</span></li>
+              <li class="hv-bullet b-green"><span><b>Dữ liệu thuộc về Sở Xây dựng TP.HCM:</b> xuất và bàn giao đầy đủ khi kết thúc thời hạn thuê.</span></li>
             </ul>
           </div>
         </div>
 
         <div class="hv-fx hv-fx-up" style="--d:300ms;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <span style="font-size:18px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:1.4px;">Lộ trình triển khai gọn: CIC chủ động hoàn thiện sớm · các bước sau theo lịch Sở</span>
+            <span style="font-size:18px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:1.4px;">Lộ trình rút gọn: CIC làm xong sớm bước 1–2 · bước 3–4 theo lịch Sở</span>
             <span class="hv-chip hv-chip-o" style="font-size:17px;">Gói thuê dự kiến: 27 tháng (Q4/2027 – 2029)</span>
           </div>
           <div class="g4">
             ${[
-              ['GĐ 1 · 1–2 tuần', 'Chủ động CIC', 'var(--navy)', 'Chốt nghiệp vụ với Sở', 'Đối chiếu danh sách yêu cầu kỹ thuật gốc, chuẩn hóa biểu mẫu, quy trình và bộ báo cáo sát thực tế TP.HCM.'],
-              ['GĐ 2 · 3–4 tuần', 'Chủ động CIC', 'var(--cyan)', 'Hoàn thiện bản dùng thật', 'Chuyển sang cơ sở dữ liệu tập trung, đăng nhập phân quyền thật, nhật ký kiểm toán và sẵn sàng môi trường thí điểm.'],
-              ['GĐ 3 · Theo lịch Sở', 'Phụ thuộc SXD', 'var(--orange)', 'Thí điểm & kiểm định ATTT', 'Thí điểm trên các công trình và nguồn cung Sở chỉ định; đánh giá an toàn thông tin và công bố sản phẩm chính thức.'],
-              ['GĐ 4 · 27 tháng', 'Theo kế hoạch SXD', 'var(--good)', 'Vận hành chính thức', 'Cung cấp dịch vụ (dự kiến Q4/2027 – 2029), đào tạo các đơn vị sử dụng, hỗ trợ 24/7 và mở rộng kết nối liên ngành.'],
+              ['GĐ 1 · 1–2 tuần', 'Chủ động CIC', 'var(--navy)', 'Chốt nghiệp vụ với Sở', 'Đối chiếu danh sách yêu cầu kỹ thuật gốc, chỉnh biểu mẫu, quy trình và báo cáo theo thực tế TP.HCM.'],
+              ['GĐ 2 · 3–4 tuần', 'Chủ động CIC', 'var(--cyan)', 'Hoàn thiện bản dùng thật', 'Đưa lên cơ sở dữ liệu tập trung, đăng nhập phân quyền thật, nhật ký thay đổi, sẵn sàng chạy thí điểm.'],
+              ['GĐ 3 · Theo lịch Sở', 'Phụ thuộc SXD', 'var(--orange)', 'Thí điểm & đánh giá ATTT', 'Chạy thử với các công trình và nguồn cung Sở chọn; kiểm tra an toàn thông tin và công bố sản phẩm.'],
+              ['GĐ 4 · 27 tháng', 'Theo kế hoạch SXD', 'var(--good)', 'Vận hành chính thức', 'Cung cấp dịch vụ (dự kiến Q4/2027 – 2029), đào tạo các đơn vị dùng, hỗ trợ vận hành và mở rộng kết nối.'],
             ].map(([q, own, c, t, d], i) => `
               <div class="hv-card" style="padding:20px 22px; border-top:6px solid ${c}; ${i === 3 ? 'background:#F6FCF7;' : ''}">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
@@ -1078,10 +1078,10 @@
         </div>`)
     },
 
-    /* 14 · KẾT LUẬN & TRẢI NGHIỆM TRỰC TIẾP (PhotoFrame chuẩn CIC) */
+    /* 14 · KẾT LUẬN & CHẠY THỬ TRỰC TIẾP (PhotoFrame chuẩn CIC) */
     {
-      key: 'thanks', title: 'Kết luận & Mời trải nghiệm trực tiếp', part: 'Kết thúc', seconds: 35, transition: 'zoom',
-      note: 'Xin trân trọng cảm ơn Lãnh đạo và chuyên viên Phòng Kinh tế và Vật liệu xây dựng – Sở Xây dựng TP.HCM đã lắng nghe. Kính mời anh/chị quét mã QR ngay trên màn hình để trải nghiệm trực tiếp bản chạy thử trên điện thoại và rất mong nhận được góp ý cùng danh sách yêu cầu kỹ thuật gốc của Sở.',
+      key: 'thanks', title: 'Kết luận và mời chạy thử trực tiếp', part: 'Kết thúc', seconds: 35, transition: 'zoom',
+      note: 'Xin cảm ơn Lãnh đạo và anh chị Phòng Kinh tế và Vật liệu xây dựng, Sở Xây dựng TP.HCM đã lắng nghe. Mời anh chị quét mã QR trên màn hình để chạy thử trực tiếp trên điện thoại và cho chúng tôi xin danh sách yêu cầu kỹ thuật gốc cùng các góp ý nghiệp vụ để chỉnh sửa sát hơn.',
       html: () => `
         <div class="hv-slide" style="background:#0A0E1C; color:#fff;">
           <img src="./brand/bg-smart-city.webp" alt="" aria-hidden="true" class="hv-cover-img hv-kb" />
@@ -1090,17 +1090,17 @@
 
           <div style="position:absolute; left:96px; right:96px; top:96px; bottom:136px; display:grid; grid-template-columns: 1fr 620px; gap:60px; align-items:center;">
             <div>
-              <div class="hv-fx hv-fx-up"><span class="hv-kicker hv-kicker-light"><span class="hv-kicker-dot"></span>Kết luận &amp; Đề xuất hợp tác</span></div>
+              <div class="hv-fx hv-fx-up"><span class="hv-kicker hv-kicker-light"><span class="hv-kicker-dot"></span>Tóm tắt &amp; Bước tiếp theo</span></div>
               <div class="hv-fx hv-fx-blur" style="--d:200ms; --t:950ms; margin-top:24px;">
-                <h2 style="font-size:66px; line-height:1.12; font-weight:700; color:#fff;">
-                  Sẵn sàng vận hành thử<br /><span style="color:var(--orange);">cùng Sở Xây dựng TP.HCM</span>
+                <h2 style="font-size:64px; line-height:1.12; font-weight:700; color:#fff;">
+                  Sẵn sàng chạy thử nghiệm<br /><span style="color:var(--orange);">theo yêu cầu của Sở Xây dựng</span>
                 </h2>
               </div>
               <div style="display:flex; flex-direction:column; gap:18px; margin-top:34px;">
                 ${[
-                  ['01', 'Tập trung & nhất quán số liệu toàn Thành phố', 'Nối liền khả năng cung ứng (mỏ, kho, nguồn ngoài) với tiến độ từng dự án trọng điểm.'],
-                  ['02', 'Điều hành chủ động trước nguy cơ thiếu hụt', 'Cảnh báo sớm 3–12 tháng, thử kịch bản đứt gãy và đề xuất nguồn bù có phê duyệt.'],
-                  ['03', 'Minh bạch nguồn gốc & giảm tải báo cáo', 'Quét QR chặn 5 bất thường; xuất nhanh bộ 4 báo cáo Excel chuẩn cho Thành phố & Bộ Xây dựng.'],
+                  ['01', 'Gom số liệu cung – cầu về một đầu mối', 'Nối khả năng cung ứng (mỏ, kho, nguồn ngoài) với tiến độ tháng của từng công trình trọng điểm.'],
+                  ['02', 'Cảnh báo sớm và thử phương án điều phối', 'Dự báo 3–12 tháng, thử kịch bản mỏ dừng hoặc dự án đẩy nhanh, đề xuất nguồn bù để lãnh đạo duyệt.'],
+                  ['03', 'Kiểm soát nguồn gốc và làm báo cáo nhanh', 'Quét mã QR phát hiện 5 loại bất thường; xuất bộ 4 báo cáo Excel gửi Thành phố và Bộ Xây dựng.'],
                 ].map(([n, t, d], i) => `
                   <div class="hv-fx hv-fx-left" style="--d:${480 + i * 140}ms; display:flex; gap:18px; align-items:flex-start; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); border-radius:20px; padding:18px 22px; backdrop-filter:blur(6px);">
                     <span class="hv-grad-bg" style="flex:none; width:44px; height:44px; border-radius:12px; color:#fff; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center;">${n}</span>
@@ -1115,7 +1115,7 @@
             <div class="hv-fx hv-fx-right" style="--d:420ms; display:grid; grid-template-columns:1fr 1fr; gap:24px;" data-native-cursor data-nonav>
               <div style="background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:26px; padding:26px; text-align:center; backdrop-filter:blur(8px);">
                 <div style="background:#fff; border-radius:16px; padding:14px; display:inline-block; margin-bottom:14px;">
-                  <img src="./img/qr-demo.png" alt="Mã QR bản trình diễn" style="width:214px; height:214px; display:block;" />
+                  <img src="./img/qr-demo.png" alt="Mã QR bản chạy thử" style="width:214px; height:214px; display:block;" />
                 </div>
                 <div style="font-size:24px; font-weight:700; color:#fff;">Bản chạy thử</div>
                 <div style="font-size:16.5px; color:#CBD5E1; margin-top:4px;">nhhacic.github.io/ql-vlxd/</div>
@@ -1129,10 +1129,10 @@
               </div>
               <div style="grid-column:1 / -1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:22px; padding:22px 26px; display:flex; align-items:center; justify-content:space-between; gap:18px;">
                 <div>
-                  <div style="font-size:25px; font-weight:700; color:var(--amber);">XIN TRÂN TRỌNG CẢM ƠN!</div>
-                  <div style="font-size:19px; color:#E2E8F0; margin-top:4px;">Kính mong nhận góp ý &amp; trao đổi trực tiếp từ Quý Sở</div>
+                  <div style="font-size:25px; font-weight:700; color:var(--amber);">XIN TRÂN TRỌNG CẢM ƠN</div>
+                  <div style="font-size:19px; color:#E2E8F0; margin-top:4px;">Rất mong nhận góp ý và yêu cầu cụ thể từ Quý Sở</div>
                 </div>
-                <a class="hv-btn hv-shine" style="flex:none;" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở Demo ↗</a>
+                <a class="hv-btn hv-shine" style="flex:none;" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở chạy thử ↗</a>
               </div>
             </div>
           </div>

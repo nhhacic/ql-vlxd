@@ -28,7 +28,7 @@ export function VoiceControl() {
   run.current = (t) => {
     const p = parseCommand(t);
     const answer = (ok: boolean, msg: string, l: Lang) => { setReply({ ok, text: msg }); speak(msg, l); };
-    if (!p) return answer(false, lang === 'vi' ? 'Tôi chưa hiểu lệnh này. Hãy thử một câu mẫu bên dưới.' : 'I did not understand. Please try one of the examples.', lang);
+    if (!p) return answer(false, lang === 'vi' ? 'Chưa nhận được lệnh này. Hãy thử một câu mẫu bên dưới.' : 'Command not recognized. Please try one of the examples.', lang);
     if (p.call.name !== 'set_theme' && !isSo) return answer(false, p.lang === 'vi' ? 'Chỉ Sở Xây dựng được đổi cài đặt này.' : 'Only the Department can change this setting.', p.lang);
     const r = applyCall(settings, p.call, p.lang);
     if (r.ok) setSettings(r.settings);

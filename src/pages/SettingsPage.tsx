@@ -35,7 +35,7 @@ export function SettingsPage() {
           <table className="tbl"><thead><tr><th>Vật liệu</th><th className="num">1 m³ nguyên khối thành</th><th className="num">1 m³ rời nặng</th></tr></thead>
             <tbody>{MATERIALS.map((m) => <tr key={m.id}><td>{m.name}</td><td className="num">{FACTORS[m.id].swell.toLocaleString('vi-VN')} m³ rời</td><td className="num">{FACTORS[m.id].density.toLocaleString('vi-VN')} tấn</td></tr>)}</tbody></table>
         </Card>
-        <Card title="Dữ liệu trình diễn">
+        <Card title="Dữ liệu minh họa">
           <p className="text-ink2">Mọi thay đổi chỉ lưu trong trình duyệt này. Khôi phục sẽ xóa phiếu, phương án và số liệu đã sửa.</p>
           <div className="mt-3 flex gap-2">{sure ? <><button type="button" className="btn border-transparent bg-bad text-white hover:bg-bad" onClick={() => { reset(); setSure(false); notify('Đã khôi phục dữ liệu ban đầu.'); }}>Xóa thay đổi và khôi phục</button><button type="button" className="btn" onClick={() => setSure(false)}>Giữ lại</button></> : <button type="button" className="btn" onClick={() => setSure(true)}>Khôi phục dữ liệu ban đầu</button>}</div>
         </Card>

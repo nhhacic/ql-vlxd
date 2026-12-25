@@ -71,7 +71,7 @@ function VoucherDrawer({ v, issues, onClose }: { v: Voucher; issues: Issue[]; on
   const p = data.projects.find((x) => x.id === v.projectId)!;
   const [qty, setQty] = useState(String(v.qtyOut));
   const steps: [string, string, string][] = [
-    ['Giấy phép', s?.licence ? `${s.licence.no}, hiệu lực đến ${dateVi(s.licence.expires)}` : s ? `${KINDS[s.kind]}, đã đăng ký. Bản trình diễn chưa kèm hồ sơ chấp thuận của loại nguồn này.` : 'Không có thông tin', s?.owner ?? ''],
+    ['Giấy phép', s?.licence ? `${s.licence.no}, hiệu lực đến ${dateVi(s.licence.expires)}` : s ? `${KINDS[s.kind]}, đã đăng ký. Bản chạy thử chưa kèm hồ sơ chấp thuận của loại nguồn này.` : 'Không có thông tin', s?.owner ?? ''],
     ['Xuất hàng', `${q1(v.qtyOut)} m³ ${matName(v.material).toLowerCase()} tại ${s?.name ?? v.sourceText}`, timeVi(v.issuedAt)],
     ['Vận chuyển', v.vehicle, ''],
     ...(v.receipts.length ? v.receipts.map((r, i): [string, string, string] => [i ? `Xác nhận nhận hàng lần ${i + 1}` : 'Nhận hàng', `${q1(r.qty)} m³ tại ${data.projects.find((x) => x.id === r.projectId)!.name}`, timeVi(r.at)]) : [['Nhận hàng', 'Chưa xác nhận', ''] as [string, string, string]]),
