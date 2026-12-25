@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f3f5f6; --card: #ffffff; --sunk: #eef1f3; --line: #dde2e6;
+  --ink: #16212b; --ink2: #55636f; --nav: #123c5a; --nav-ink: #d5e3ee; --brand: #1b5f8f; --brand-ink: #ffffff;
+  --supply: #257de0; --need: #f47230; --grid: #e6eaed;
+  --good: #0aac23; --warn: #fbb315; --bad: #dc3c3d;
+  --good-bg: #e2f5e5; --warn-bg: #fff1cf; --bad-bg: #fbe0e0;
+  --good-ink: #0b5c18; --warn-ink: #6f4a00; --bad-ink: #9a1f20;
+  --src: #123c5a; --land: #e4e9ec; --land-hcm: #fbfcfc; --sea: #cfdde6; --border: #9fb0bc;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #10161b; --card: #191f25; --sunk: #222a31; --line: #313b44;
+  --ink: #e9eef2; --ink2: #a3b0bb; --nav: #0c1a26; --nav-ink: #b9cad8; --brand: #5aa9dd; --brand-ink: #0c1a26;
+  --supply: #338ced; --need: #e76624; --grid: #2a333b;
+  --good-bg: #12351a; --warn-bg: #40310b; --bad-bg: #46191b;
+  --good-ink: #8fe09b; --warn-ink: #fbd27a; --bad-ink: #ffaeae;
+  --src: #3a7fae; --land: #212a31; --land-hcm: #2c3740; --sea: #131c23; --border: #52626e;
+}
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-bg: var(--bg); --color-card: var(--card); --color-sunk: var(--sunk); --color-line: var(--line);
+  --color-ink: var(--ink); --color-ink2: var(--ink2); --color-nav: var(--nav); --color-src: var(--src); --color-navink: var(--nav-ink);
+  --color-brand: var(--brand); --color-brandink: var(--brand-ink);
+  --color-good: var(--good); --color-warn: var(--warn); --color-bad: var(--bad);
+  --color-goodbg: var(--good-bg); --color-warnbg: var(--warn-bg); --color-badbg: var(--bad-bg);
+  --color-goodink: var(--good-ink); --color-warnink: var(--warn-ink); --color-badink: var(--bad-ink);
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+button, select, [role='button'] { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+@layer components {
+  .field { @apply h-9 w-full rounded-md border border-line bg-card px-2.5 text-ink; }
+  .btn { @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-line bg-card px-3 font-medium whitespace-nowrap text-ink hover:bg-sunk; }
+  .btn-main { @apply border-transparent bg-brand text-brandink hover:bg-brand hover:opacity-90; }
+  .tbl { @apply w-full border-collapse text-left; }
+  .tbl th { @apply border-b border-line px-3 py-2 text-xs font-medium whitespace-nowrap text-ink2; }
+  .tbl td { @apply border-b border-line px-3 py-2 align-top; }
+  .tbl tbody tr:last-child td { @apply border-b-0; }
+  .tbl th:first-child, .tbl td:first-child { @apply pl-4; }
+  .num { @apply text-right whitespace-nowrap tabular-nums; }
+  .tbl th.num { @apply text-right; }
+}
+.far .near-label { display: none; }
+.maplibregl-ctrl-group { background: var(--card) !important; }
+[data-theme='dark'] .maplibregl-ctrl-group button span { filter: invert(1); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; font-size: 11px; }
+  main { padding: 0 !important; }
+}
