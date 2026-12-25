@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trình bày giải pháp CIC – Điều phối vật liệu xây dựng TP.HCM</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<style>
+  :root {
+    --navy: #123c5a;
+    --navy-dark: #0b263a;
+    --brand: #1b5f8f;
+    --sky: #257de0;
+    --orange: #f47230;
+    --bg: #eef2f6;
+    --stage-bg: #0f1720;
+    --card: #ffffff;
+    --sunk: #f4f7fa;
+    --line: #dbe3eb;
+    --ink: #16212b;
+    --ink2: #526270;
+    --good: #0aac23; --good-bg: #e2f5e5; --good-ink: #0b5c18;
+    --warn: #d97706; --warn-bg: #fff3d6; --warn-ink: #7a4d00;
+    --bad: #dc3c3d;  --bad-bg: #fde4e4;  --bad-ink: #991b1b;
+    --font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--stage-bg); color: var(--ink); font-family: var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+  /* Khu vực sân khấu 16:9 tự co giãn */
+  #app { display: flex; flex-direction: column; height: 100dvh; width: 100vw; }
+  #viewport { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 14px 18px 8px; position: relative; overflow: hidden; }
+  #scaler { position: relative; width: 1280px; height: 720px; transform-origin: center center; flex-shrink: 0; }
+
+  /* Mỗi slide đúng kích thước chuẩn 1280x720 */
+  .slide {
+    position: absolute; inset: 0; width: 1280px; height: 720px;
+    background: #ffffff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    display: none; flex-direction: column;
+  }
+  .slide.active { display: flex; animation: fadeSlide .22s ease-out; }
+  @keyframes fadeSlide { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Đầu & chân slide nội dung */
+  .s-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 44px 14px; border-bottom: 1px solid var(--line); background: #ffffff;
+  }
+  .s-kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .s-title { font-size: 27px; font-weight: 750; color: var(--navy); line-height: 1.2; letter-spacing: -0.01em; }
+  .s-sub { font-size: 14.5px; color: var(--ink2); margin-top: 3px; }
+  .s-body { flex: 1; min-height: 0; padding: 22px 44px 16px; display: flex; flex-direction: column; justify-content: center; background: #fbfcfd; }
+  .s-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 44px; border-top: 1px solid var(--line); background: #ffffff;
+    font-size: 12px; color: var(--ink2);
+  }
+  .s-foot strong { color: var(--navy); font-weight: 600; }
+
+  /* Trang bìa & Trang kết (Nền navy) */
+  .slide.dark-cover {
+    background: radial-gradient(1000px 600px at 88% 18%, rgba(37,125,224,0.28), transparent 65%),
+                radial-gradient(700px 500px at 12% 92%, rgba(244,114,48,0.16), transparent 60%),
+                linear-gradient(135deg, #0b263a 0%, #123c5a 55%, #174c72 100%);
+    color: #ffffff;
+  }
+
+  /* Thành phần giao diện trong slide */
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .b-blue { background: #e3f0fa; color: #123c5a; }
+  .b-orange { background: #fff0e6; color: #b54708; border: 1px solid #fdcba8; }
+  .b-red { background: var(--bad-bg); color: var(--bad-ink); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .b-green { background: var(--good-bg); color: var(--good-ink); }
+  .b-ghost { background: rgba(255,255,255,0.13); color: #e2eef7; border: 1px solid rgba(255,255,255,0.22); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; height: 100%; align-items: stretch; }
+  .grid-demo { display: grid; grid-template-columns: 430px 1fr; gap: 24px; height: 100%; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(18, 60, 90, 0.04);
+  }
+  .card-tint { background: var(--sunk); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .card p, .card li { font-size: 14px; line-height: 1.5; color: var(--ink); }
+
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.clean li { position: relative; padding-left: 20px; font-size: 14.5px; line-height: 1.48; }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--brand);
+  }
+  ul.clean li.warn::before { background: var(--orange); }
+  ul.clean li.red::before { background: var(--bad); }
+  ul.clean li.green::before { background: var(--good); }
+
+  /* Bảng chuẩn slide */
+  table.stbl { width: 100%; border-collapse: collapse; font-size: 13.8px; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  table.stbl th { background: #edf3f8; color: var(--navy); font-weight: 700; text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  table.stbl td { padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.42; }
+  table.stbl tr:last-child td { border-bottom: none; }
+  table.stbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Thanh biểu đồ cung cầu */
+  .bar-row { margin-bottom: 15px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; font-size: 14px; }
+  .bar-track { height: 14px; background: #e8edf2; border-radius: 999px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  /* Khung video & ảnh minh họa */
+  .media-box {
+    background: #0d1924; border-radius: 12px; overflow: hidden;
+    border: 1px solid #c9d5e0; box-shadow: 0 12px 30px rgba(18, 60, 90, 0.14);
+    display: flex; flex-direction: column;
+  }
+  .media-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; background: #142a3d; color: #dbe9f5; font-size: 12.5px;
+  }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; opacity: .75; }
+  .media-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0c1722; overflow: hidden; }
+  .media-frame video, .media-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .media-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; background: #f4f7fa; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink2);
+  }
+
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px;
+    background: var(--brand); color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 600;
+    border: none; cursor: pointer; transition: filter .15s;
+  }
+  .btn-link:hover { filter: brightness(1.08); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+    background: #ffffff; color: var(--navy); text-decoration: none; font-size: 12.8px; font-weight: 600;
+    border: 1px solid #c3d1de; cursor: pointer;
+  }
+  .btn-outline:hover { background: #eef4f9; }
+
+  /* Nút nhảy mốc thời gian trên Slide 11 */
+  .chap-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+  .chap-btn {
+    text-align: left; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
+    background: #ffffff; cursor: pointer; transition: all .15s; font-family: inherit;
+  }
+  .chap-btn:hover, .chap-btn.active { border-color: var(--brand); background: #eef6fc; }
+  .chap-time { font-size: 11.5px; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .chap-name { font-size: 12.5px; font-weight: 650; color: var(--navy); margin-top: 2px; line-height: 1.3; }
+
+  /* Sơ đồ bước */
+  .flow-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .flow-step {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px;
+    position: relative;
+  }
+  .flow-num {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff;
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 7px;
+  }
+  .flow-step h4 { font-size: 13.2px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .flow-step p { font-size: 12.2px; color: var(--ink2); line-height: 1.4; }
+
+  /* Hộp điểm nhấn */
+  .callout {
+    background: linear-gradient(135deg, #123c5a 0%, #1b5f8f 100%);
+    color: #ffffff; border-radius: 12px; padding: 16px 20px;
+  }
+  .callout-warm {
+    background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid var(--orange);
+    border-radius: 10px; padding: 12px 16px; color: #7c2d12;
+  }
+
+  /* Thanh điều khiển trình chiếu dưới đáy */
+  #controls {
+    height: 52px; padding: 0 20px; background: #141e29; border-top: 1px solid rgba(255,255,255,0.1);
+    color: #dce7f2; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 8px; }
+  .cbtn {
+    height: 34px; padding: 0 12px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.07); color: #edf4fb; font: 600 13px/1 var(--font);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  }
+  .cbtn:hover { background: rgba(255,255,255,0.15); }
+  .cbtn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .cbtn.primary { background: #1b5f8f; border-color: #2f7cb3; }
+  .cbtn.on { background: #f47230; border-color: #f47230; color: #fff; }
+  #counter { font-size: 13.5px; font-weight: 700; min-width: 68px; text-align: center; font-variant-numeric: tabular-nums; }
+  #progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.08); }
+  #progress-bar { height: 100%; background: var(--orange); width: 7%; transition: width .22s ease; }
+
+  /* Bảng ghi chú thuyết trình (Speaker Notes) */
+  #notes-panel {
+    display: none; background: #182533; color: #e6eff7; border-top: 1px solid rgba(255,255,255,0.14);
+    padding: 12px 24px; max-height: 140px; overflow-y: auto; flex-shrink: 0;
+  }
+  #notes-panel.open { display: block; }
+  #notes-panel h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: #8ec5ec; margin-bottom: 4px; }
+  #notes-text { font-size: 14px; line-height: 1.5; max-width: 1180px; }
+
+  /* Lưới tổng quan slide (phím G) */
+  #grid-modal {
+    display: none; position: fixed; inset: 0; z-index: 100; background: rgba(9, 17, 25, 0.92);
+    padding: 28px 36px; overflow-y: auto;
+  }
+  #grid-modal.open { display: block; }
+  .grid-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: #fff; }
+  #grid-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .gcard {
+    background: #172636; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    padding: 14px 16px; color: #e5eff8; text-align: left; cursor: pointer; font-family: inherit;
+    transition: transform .12s, border-color .12s;
+  }
+  .gcard:hover { transform: translateY(-2px); border-color: #5aa9dd; }
+  .gcard.current { border-color: var(--orange); background: #1f3348; }
+  .gcard-num { font-size: 11.5px; font-weight: 700; color: #7dbbe6; margin-bottom: 4px; }
+  .gcard-title { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .gcard-meta { font-size: 12px; color: #9db2c5; margin-top: 5px; }
+
+  /* Chế độ in / lưu PDF chuẩn 16:9 ngang */
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: #fff; }
+    #controls, #notes-panel, #grid-modal, #progress { display: none !important; }
+    #app, #viewport, #scaler { display: block !important; width: auto !important; height: auto !important; padding: 0 !important; transform: none !important; }
+    .slide {
+      position: relative !important; display: flex !important; width: 1280px !important; height: 720px !important;
+      border-radius: 0 !important; box-shadow: none !important; page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="viewport">
+    <div id="progress"><div id="progress-bar"></div></div>
+    <div id="scaler">
+
+      <!-- ==================== SLIDE 1: TRANG BÌA ==================== -->
+      <section class="slide dark-cover active" data-title="Trang bìa – Giải pháp CIC Điều phối vật liệu xây dựng" data-note="Chào Lãnh đạo và chuyên viên Phòng Kinh tế và Vật liệu xây dựng – Sở Xây dựng TP.HCM. Hôm nay Công ty CIC xin trình bày bản chạy thử giải pháp Điều phối vật liệu xây dựng cho các công trình trọng điểm TP.HCM. Trong khoảng 10–12 phút, chúng tôi sẽ đi qua bài toán thực tế, trình diễn trực tiếp các tính năng cốt lõi kèm video minh họa, và trao đổi thẳng thắn về phạm vi hiện tại cũng như lộ trình triển khai.">
+        <div style="flex:1; padding: 54px 64px 40px; display:grid; grid-template-columns: 1fr 310px; gap: 40px; align-items: center;">
+          <div>
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:26px;">
+              <img src="../favicon.svg" alt="" style="width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,0.28);" />
+              <div>
+                <div style="font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#93c5fd; font-weight:700;">Công ty CIC · Trình bày giải pháp &amp; bản chạy thử</div>
+                <div style="font-size:14px; color:#cbd5e1;">Kính gửi: Sở Xây dựng TP.HCM (Phòng Kinh tế và Vật liệu xây dựng)</div>
+              </div>
+            </div>
+            <h1 style="font-size:46px; font-weight:800; line-height:1.14; letter-spacing:-0.02em; margin-bottom:18px;">
+              CIC – Điều phối<br />vật liệu xây dựng
+            </h1>
+            <p style="font-size:20px; line-height:1.48; color:#dbe9f5; max-width:740px; margin-bottom:28px;">
+              Hệ thống tập trung quản lý cung – cầu đất, đá, cát, truy xuất nguồn gốc hợp pháp và dự báo sớm thiếu hụt cho các công trình trọng điểm TP.HCM.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px;">
+              <span class="badge b-ghost">Đủ 9 màn hình vận hành thử</span>
+              <span class="badge b-ghost">Mô phỏng tình huống &amp; đề xuất nguồn bù</span>
+              <span class="badge b-ghost">Truy xuất QR 3 phía</span>
+              <span class="badge b-ghost">Bản đồ TP.HCM sau sáp nhập</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <a class="btn-link" style="background:#f47230; padding:11px 18px; font-size:14.5px;" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở bản trình diễn trực tiếp ↗</a>
+              <button class="cbtn" style="height:41px; padding:0 16px; font-size:14px;" onclick="goTo(10)">Xem video demo tổng hợp (01:57)</button>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.09); border:1px solid rgba(255,255,255,0.2); border-radius:16px; padding:22px; text-align:center; backdrop-filter: blur(8px);">
+            <div style="background:#ffffff; border-radius:12px; padding:12px; display:inline-block; margin-bottom:12px;">
+              <img src="./img/qr-demo.png" alt="Mã QR mở bản trình diễn" style="width:186px; height:186px; display:block;" />
+            </div>
+            <div style="font-size:14.5px; font-weight:700; margin-bottom:4px;">Quét để mở trên điện thoại</div>
+            <div style="font-size:12.5px; color:#cbd5e1; line-height:1.4;">https://nhhacic.github.io/ql-vlxd/</div>
+            <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.16); font-size:12px; color:#fde68a;">
+              Trạng thái: Phân hệ mở rộng đã có bản chạy thử (tháng 12/2026)
+            </div>
+          </div>
+        </div>
+        <div style="padding: 14px 64px; border-top:1px solid rgba(255,255,255,0.14); display:flex; justify-content:space-between; font-size:13px; color:#b8cfe2;">
+          <span>Mẹo điều khiển: Phím mũi tên ← → chuyển trang · F toàn màn hình · N xem ghi chú thuyết trình · G xem lưới 14 trang</span>
+          <span>TP.HCM, tháng 12/2026</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: BÀI TOÁN THỰC TẾ ==================== -->
+      <section class="slide" data-title="Bài toán thực tế của TP.HCM năm 2026" data-note="Mở đầu bằng chính con số thực tế của Thành phố: theo báo cáo Sở Nông nghiệp và Môi trường tháng 4/2026 cho 64 dự án, cát xây dựng và cát san lấp chỉ tự đáp ứng 4%, đất đắp 54%, đá xây dựng 84% nhưng nhiều mỏ lớn lại có nguy cơ dùng hết công suất cấp phép ngay từ tháng 9. Bốn bài học bên phải chính là kim chỉ nam khi chúng tôi thiết kế phần mềm này.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">01 · Bối cảnh thực tế</div>
+            <h2 class="s-title">Áp lực cung – cầu vật liệu xây dựng tại TP.HCM năm 2026</h2>
+            <p class="s-sub">Tổng hợp 64 dự án trọng điểm — thách thức không chỉ là thiếu sản lượng, mà là thiếu đúng lúc và dữ liệu phân tán</p>
+          </div>
+          <span class="badge b-blue">Nguồn công bố 04/2026</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-2">
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <h3 style="margin-bottom:4px;">Cân đối cung – cầu 64 dự án năm 2026</h3>
+                <p style="font-size:13px; color:var(--ink2); margin-bottom:18px;">Đơn vị: triệu m³ (Khả năng khai thác so với Nhu cầu)</p>
+
+                <div class="bar-row">
+                  <div class="bar-top"><strong>Đá xây dựng</strong><span>23,66 / 28,16 triệu m³ · <strong style="color:var(--warn);">Đáp ứng 84%</strong> (thiếu 4,50)</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:84%; background:var(--warn);"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-top"><strong>Đất san lấp</strong><span>12,69 / 23,67 triệu m³ · <strong style="color:var(--bad);">Đáp ứng 54%</strong> (thiếu 10,98)</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:54%; background:#e65c2e;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-top"><strong>Cát xây dựng</strong><span>0,69 / 15,56 triệu m³ · <strong style="color:var(--bad);">Đáp ứng 4%</strong> (thiếu 14,87)</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:4.4%; background:var(--bad);"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-top"><strong>Cát san lấp</strong><span>2,30 / 52,89 triệu m³ · <strong style="color:var(--bad);">Đáp ứng 4%</strong> (thiếu 50,59)</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:4.4%; background:var(--bad);"></div></div>
+                </div>
+              </div>
+              <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink2); line-height:1.45;">
+                <strong>Ví dụ nhu cầu cuối năm 2026 đã công bố:</strong> Vành đai 3 cần ~870.000 m³ đá; Cao tốc TP.HCM – Mộc Bài cần ~380.000 m³ đá, 1,53 triệu m³ cát san lấp, 2,67 triệu m³ đất đắp.<br />
+                <em>Nguồn: Sở Nông nghiệp &amp; Môi trường (09/04/2026); Báo Tuổi Trẻ (10/08 &amp; 25/12/2026).</em>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:13px; justify-content:space-between;">
+              <div class="card-tint">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;"><span class="badge b-red">1</span><strong style="color:var(--navy); font-size:15px;">Cát phụ thuộc nặng vào nguồn bên ngoài</strong></div>
+                <p style="font-size:13.8px; color:var(--ink2);">Phần mềm không thể chỉ quản lý mỏ nội thành mà phải bao phủ cả nguồn ngoài tỉnh, nhập khẩu, nạo vét và vật liệu thay thế (cát biển đã rửa, đá nghiền).</p>
+              </div>
+              <div class="card-tint">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;"><span class="badge b-warn">2</span><strong style="color:var(--navy); font-size:15px;">Đá thiếu cục bộ theo thời điểm trong năm</strong></div>
+                <p style="font-size:13.8px; color:var(--ink2);">Nhiều mỏ lớn có thể dùng hết công suất cấp phép năm ngay từ tháng 9. Hệ thống phải theo dõi <strong>công suất năm còn lại</strong> từng tháng, không chỉ xem tổng năm.</p>
+              </div>
+              <div class="card-tint">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;"><span class="badge b-blue">3</span><strong style="color:var(--navy); font-size:15px;">Dữ liệu cung và cầu đang nằm ở hai ngành</strong></div>
+                <p style="font-size:13.8px; color:var(--ink2);">Nguồn cung do ngành Nông nghiệp &amp; Môi trường nắm, nhu cầu dự án do Sở Xây dựng tổng hợp. Gom về một bức tranh chung là giá trị lớn nhất.</p>
+              </div>
+              <div class="card-tint">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;"><span class="badge b-green">4</span><strong style="color:var(--navy); font-size:15px;">Phục vụ trực tiếp nghĩa vụ theo Nghị định 209/2026</strong></div>
+                <p style="font-size:13.8px; color:var(--ink2);">Hỗ trợ địa phương chủ động dự báo cung – cầu, đánh giá khả năng đáp ứng cho công trình trọng điểm và tổng hợp báo cáo gửi Bộ Xây dựng.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 2 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 3: YÊU CẦU SỞ -> GIẢI PHÁP ==================== -->
+      <section class="slide" data-title="Từ yêu cầu của Sở đến giải pháp tập trung" data-note="Bảng này đối chiếu trực tiếp 6 yêu cầu chính của Sở Xây dựng TP.HCM với tính năng đã dựng trên bản chạy thử. Điểm chúng tôi đầu tư sâu nhất để khác với phần mềm nhập liệu thông thường nằm ở hộp màu xanh đậm bên dưới: trả lời được câu hỏi điều hành thực chiến trước khi công trình bị đứng máy.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">02 · Đối chiếu yêu cầu</div>
+            <h2 class="s-title">Đáp ứng trọn vẹn 6 nhóm yêu cầu cốt lõi của Sở Xây dựng</h2>
+            <p class="s-sub">Không chỉ dừng ở số hóa báo cáo, mà trực tiếp hỗ trợ lãnh đạo ra quyết định điều phối kịp thời</p>
+          </div>
+          <span class="badge b-green">6/6 nhóm nghiệp vụ đã chạy thử</span>
+        </header>
+        <div class="s-body" style="gap:18px;">
+          <table class="stbl">
+            <thead>
+              <tr>
+                <th style="width:30%;">Yêu cầu của Sở Xây dựng TP.HCM</th>
+                <th style="width:48%;">Phần mềm CIC đáp ứng trực tiếp bằng</th>
+                <th style="width:22%;">Màn hình minh họa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Dữ liệu tập trung đất, đá, cát</strong></td>
+                <td>Một nơi quản lý thống nhất nguồn cung, dự án trọng điểm, gói thầu và bản đồ tuyến cung ứng TP.HCM sau sáp nhập.</td>
+                <td><span class="badge b-blue">Bảng điều hành · Bản đồ</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. Cập nhật khả năng cung ứng</strong></td>
+                <td>Hồ sơ từng mỏ, kho, điểm tập kết, nguồn ngoài tỉnh/nhập khẩu: hạn giấy phép, công suất năm, đã khai thác, tồn kho, lượng cam kết ngoài.</td>
+                <td><span class="badge b-blue">Nguồn cung</span></td>
+              </tr>
+              <tr>
+                <td><strong>3. Theo dõi nhu cầu theo tiến độ</strong></td>
+                <td>Kế hoạch tháng so với thực nhận; nhập/xuất Excel; kéo giãn hoặc rút ngắn tiến độ là nhu cầu các tháng tự dịch chuyển và tính lại ngay.</td>
+                <td><span class="badge b-blue">Nhu cầu dự án</span></td>
+              </tr>
+              <tr>
+                <td><strong>4. Truy xuất nguồn gốc hợp pháp</strong></td>
+                <td>Phiếu giao kèm mã QR, quy đổi đơn vị (tấn ↔ m³ rời ↔ nguyên khối), đối chiếu 3 phía mỏ xuất – giấy phép – công trình nhận, chặn 5 bất thường.</td>
+                <td><span class="badge b-blue">Truy xuất nguồn gốc</span></td>
+              </tr>
+              <tr>
+                <td><strong>5. Dự báo, cảnh báo sớm thiếu hụt</strong></td>
+                <td>Dự báo 3, 6, 12 tháng; phân mức xanh – vàng – đỏ tùy chỉnh ngưỡng; <strong>mỗi cảnh báo giải thích rõ nguyên nhân</strong> để chuyên viên kiểm chứng.</td>
+                <td><span class="badge b-blue">Dự báo, cảnh báo</span></td>
+              </tr>
+              <tr>
+                <td><strong>6. Phục vụ điều hành &amp; báo cáo</strong></td>
+                <td>Thử tình huống giả định, đề xuất phương án nguồn bù theo khoảng cách &amp; mức ưu tiên, tách quyền lập/duyệt, xuất Excel 4 báo cáo &amp; bản in.</td>
+                <td><span class="badge b-orange">Tình huống · Báo cáo</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout" style="display:flex; align-items:center; justify-content:space-between; gap:24px;">
+            <div>
+              <div style="font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#93c5fd; font-weight:700; margin-bottom:4px;">Điểm nhấn tạo khác biệt cho lãnh đạo điều hành</div>
+              <div style="font-size:18.5px; font-weight:700; line-height:1.35;">“Nếu mỏ đá A1 phải dừng 30 ngày, công trình trọng điểm nào thiếu trước, thiếu bao nhiêu m³, và lấy từ nguồn nào bù mà không ảnh hưởng công trình khác?”</div>
+            </div>
+            <a class="btn-link" style="background:#f47230; flex-shrink:0;" href="../#/tinh-huong" target="_blank" rel="noopener">Thử tình huống ngay ↗</a>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 3 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 4: AI DÙNG & LUỒNG PHỐI HỢP ==================== -->
+      <section class="slide" data-title="6 nhóm vai trò và luồng phối hợp khép kín" data-note="Phần mềm phân tách rõ 6 vai trò: mỗi đơn vị bên ngoài chỉ thấy đúng dự án hoặc mỏ của mình để bảo mật thông tin kinh doanh, còn Sở nhìn toàn cảnh Thành phố. Đặc biệt, luồng dữ liệu khép kín từ bước 1 đến bước 6 giúp số liệu thực nhận tại công trường quay lại tự điều chỉnh dự báo tháng sau.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">03 · Mô hình vận hành</div>
+            <h2 class="s-title">Phân quyền 6 nhóm vai trò &amp; Luồng phối hợp khép kín</h2>
+            <p class="s-sub">Mỗi đơn vị chỉ thấy đúng phần dữ liệu của mình — Sở Xây dựng nắm bức tranh tổng thể toàn Thành phố</p>
+          </div>
+          <span class="badge b-blue">Đổi vai kiểm chứng ngay trong demo</span>
+        </header>
+        <div class="s-body" style="gap:20px;">
+          <div class="grid-3">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>Lãnh đạo Sở / Thành phố</strong><span class="badge b-blue">Toàn cảnh</span></div>
+              <p>Xem bảng điều hành, cảnh báo trọng điểm, phê duyệt phương án điều phối giữa các nguồn và công trình.</p>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>Chuyên viên Sở Xây dựng</strong><span class="badge b-blue">Điều phối</span></div>
+              <p>Kiểm tra, chốt số liệu đầu vào; phân tích cảnh báo; chạy kịch bản giả định; lập phương án trình duyệt; xuất báo cáo.</p>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>Chủ đầu tư / Ban QLDA</strong><span class="badge b-green">Theo dự án</span></div>
+              <p>Đăng ký nhu cầu vật liệu theo tháng (hoặc nhập từ Excel), cập nhật dịch chuyển tiến độ và theo dõi cảnh báo riêng dự án mình.</p>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>Nhà thầu thi công</strong><span class="badge b-green">Công trường</span></div>
+              <p>Quét mã QR phiếu giao bằng điện thoại tại cổng công trường để xác nhận khối lượng thực nhận, tự cộng tồn kho tại chỗ.</p>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>Chủ mỏ, kho, điểm tập kết</strong><span class="badge b-warn">Theo nguồn</span></div>
+              <p>Cập nhật công suất tháng, tồn kho, lượng cam kết ngoài hệ thống và lập phiếu giao vật liệu kèm mã QR.</p>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>Cơ quan phối hợp</strong><span class="badge b-warn">Liên ngành</span></div>
+              <p>Ngành Nông nghiệp &amp; Môi trường, Giao thông, tỉnh bạn xem bản đồ, giấy phép mỏ, truy xuất và đối chiếu báo cáo.</p>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px; text-transform:uppercase; letter-spacing:.05em;">Chu trình nghiệp vụ khép kín 6 bước</div>
+            <div class="flow-row">
+              <div class="flow-step"><div class="flow-num">1</div><h4>Khai báo cung – cầu</h4><p>Chủ mỏ cập nhật khả năng cấp; Chủ đầu tư đăng ký nhu cầu tháng.</p></div>
+              <div class="flow-step"><div class="flow-num">2</div><h4>Sở rà soát, chốt số</h4><p>Chuyên viên nhận thông báo thay đổi, kiểm tra và xác nhận số liệu.</p></div>
+              <div class="flow-step"><div class="flow-num">3</div><h4>Tự động cân đối</h4><p>Hệ thống so cung với cầu từng tháng, phát hiện sớm công trình thiếu.</p></div>
+              <div class="flow-step"><div class="flow-num">4</div><h4>Thử &amp; duyệt điều phối</h4><p>Chạy tình huống giả định, lập phương án nguồn bù trình Lãnh đạo duyệt.</p></div>
+              <div class="flow-step"><div class="flow-num">5</div><h4>Giao nhận mã QR</h4><p>Mỏ lập phiếu QR; công trình quét xác nhận và đối chiếu 3 phía.</p></div>
+              <div class="flow-step" style="border-color:var(--brand); background:#f0f7fc;"><div class="flow-num" style="background:var(--orange);">6</div><h4>Cập nhật lại dự báo</h4><p>Số thực nhận tự cộng tồn tại chỗ và làm chuẩn cho kỳ dự báo tiếp theo.</p></div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 4 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 5: DEMO 1 – BẢNG ĐIỀU HÀNH & BẢN ĐỒ (VIDEO 1) ==================== -->
+      <section class="slide" data-title="Demo 1 – Bảng điều hành lãnh đạo & Cảnh báo sớm" data-note="Đây là màn hình đầu tiên lãnh đạo mở ra mỗi sáng. Chỉ mất 10 giây để nắm 4 việc: mức đáp ứng từng nhóm vật liệu, biểu đồ cung–cầu 3/6/12 tháng, danh sách công trình rủi ro nhất cần ưu tiên và hộp Việc cần xử lý hôm nay. Tôi xin phát đoạn video ngắn 21 giây minh họa Bảng điều hành và Bản đồ cung ứng.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">04 · Trình diễn thực tế (Phần 1/6)</div>
+            <h2 class="s-title">Bảng điều hành lãnh đạo: nắm toàn cảnh trong 10 giây</h2>
+            <p class="s-sub">Gom đủ 4 nhóm vật liệu, diễn biến theo tháng, công trình rủi ro nhất và đầu việc cần xử lý ngay</p>
+          </div>
+          <span class="badge b-orange">Có video minh họa (21 giây)</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-demo">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card">
+                <h3>4 khối thông tin điều hành tức thời</h3>
+                <ul class="clean">
+                  <li class="red"><strong>4 thẻ vật liệu:</strong> nhìn ngay Cát san lấp đang đỏ (77%), Cát XD &amp; Đất đắp vàng (95%), Đá xây dựng đủ (100% nếu điều phối tốt).</li>
+                  <li><strong>Biểu đồ cung – cầu theo tháng:</strong> đổi nhanh kỳ 3 – 6 – 12 tháng; bấm vào từng vật liệu để xem tháng nào cầu bắt đầu vượt cung.</li>
+                  <li class="warn"><strong>Công trình rủi ro nhất:</strong> xếp sẵn theo mức độ nghiêm trọng, tháng bắt đầu thiếu và khối lượng thiếu cả kỳ.</li>
+                  <li class="green"><strong>Việc cần xử lý hôm nay:</strong> bấm thẳng tới phiếu bất thường, giấy phép sắp hết hạn, nguồn quá hạn cập nhật, phương án chờ duyệt.</li>
+                </ul>
+              </div>
+              <div class="callout-warm" style="font-size:13.2px; line-height:1.45;">
+                <strong>Tách bạch số thật &amp; số minh họa:</strong> Góc phải luôn đặt bảng <em>Bối cảnh TP.HCM năm 2026</em> (số công bố 64 dự án) tách biệt với số minh họa theo tháng.
+              </div>
+              <div style="display:flex; gap:10px;">
+                <a class="btn-link" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở Bảng điều hành ↗</a>
+                <a class="btn-outline" href="../#/du-bao" target="_blank" rel="noopener">Xem Dự báo &amp; Cảnh báo ↗</a>
+              </div>
+            </div>
+
+            <div class="media-box">
+              <div class="media-bar">
+                <span class="dots"><i style="background:#f87171;"></i><i style="background:#fbbf24;"></i><i style="background:#4ade80;"></i></span>
+                <span>Video 1: Bảng điều hành &amp; Bản đồ cung ứng TP.HCM (00:21)</span>
+                <span style="opacity:.8;">HD 720p</span>
+              </div>
+              <div class="media-frame">
+                <video controls preload="metadata" poster="./img/dieu-hanh.png" src="./video/clip-1-dieu-hanh-ban-do.mp4"></video>
+              </div>
+              <div class="media-foot">
+                <span>Bấm nút Phát trên khung để xem thao tác thật (có phụ đề dẫn giải từng bước)</span>
+                <span class="badge b-warn">Dữ liệu minh họa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 5 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 6: DEMO 2 – BẢN ĐỒ CUNG ỨNG ==================== -->
+      <section class="slide" data-title="Demo 2 – Bản đồ cung ứng TP.HCM sau sáp nhập" data-note="Bản đồ cung ứng đặt toàn bộ mỏ, kho, điểm tập kết và công trình trọng điểm trên cùng địa giới TP.HCM sau sáp nhập. Điểm rất quan trọng với cơ quan nhà nước là bản đồ dùng dữ liệu ranh giới tự chủ hoàn toàn (có đầy đủ quần đảo Hoàng Sa, Trường Sa), không phụ thuộc bản đồ nền nước ngoài nên vừa chuẩn chủ quyền vừa chạy được ngay cả khi hội trường mất mạng.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">05 · Trình diễn thực tế (Phần 2/6)</div>
+            <h2 class="s-title">Bản đồ cung ứng TP.HCM sau sáp nhập</h2>
+            <p class="s-sub">Xem ngay công trình lấy hàng từ đâu, tồn tại chỗ đủ dùng mấy ngày và mỏ nào sắp hết công suất</p>
+          </div>
+          <span class="badge b-green">Tự chủ ranh giới · Chạy không cần mạng</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-demo">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card">
+                <h3>Truy vấn 2 chiều ngay trên bản đồ</h3>
+                <ul class="clean">
+                  <li><strong>Bấm vào công trình (như Vành đai 3):</strong> hiện ngay đường nối tới các mỏ/kho đang cấp (nét càng dày khối lượng càng lớn), tỷ lệ đáp ứng từng vật liệu và <strong>số ngày đủ dùng tại công trường</strong>.</li>
+                  <li class="warn"><strong>Bấm vào mỏ / kho / bãi tập kết:</strong> hiện danh sách công trình đang nhận hàng, công suất giấy phép còn lại và thời điểm dự kiến hết công suất năm.</li>
+                  <li><strong>Lọc theo vật liệu:</strong> tách riêng mạng lưới cung ứng của Đá, Cát xây dựng, Cát san lấp hay Đất đắp.</li>
+                  <li class="green"><strong>An toàn chủ quyền &amp; ổn định trình chiếu:</strong> dùng ranh giới hành chính tự chủ 34 tỉnh/thành sau sáp nhập, hiển thị đầy đủ <strong>Hoàng Sa, Trường Sa</strong>, hoạt động ổn định cả khi ngoại tuyến.</li>
+                </ul>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <a class="btn-link" href="../#/ban-do" target="_blank" rel="noopener">Mở Bản đồ trực tiếp ↗</a>
+                <button class="btn-outline" onclick="goTo(4)">Xem lại video Bản đồ</button>
+              </div>
+            </div>
+
+            <div class="media-box">
+              <div class="media-bar">
+                <span class="dots"><i style="background:#f87171;"></i><i style="background:#fbbf24;"></i><i style="background:#4ade80;"></i></span>
+                <span>Ảnh chụp thực tế: Chọn Vành đai 3 hiển thị tuyến cấp &amp; tồn tại chỗ</span>
+                <span style="opacity:.8;">36 điểm nguồn &amp; dự án</span>
+              </div>
+              <div class="media-frame">
+                <img src="./img/ban-do.png" alt="Bản đồ cung ứng TP.HCM sau sáp nhập khi chọn Vành đai 3" />
+              </div>
+              <div class="media-foot">
+                <span>Màu ghim công trình: Xanh (đủ) · Vàng (cần theo dõi) · Đỏ (thiếu nghiêm trọng)</span>
+                <span class="badge b-warn">Vị trí minh họa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 6 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 7: DEMO 3 – NGUỒN CUNG & NHU CẦU (VIDEO 2) ==================== -->
+      <section class="slide" data-title="Demo 3 – Quản lý Nguồn cung & Nhu cầu dự án" data-note="Ở phần này, video minh họa hai mặt của bài toán: quản lý hồ sơ từng nguồn cung (đặc biệt cảnh báo mỏ đá A1 sẽ hết công suất năm vào tháng 9/2027), sau đó đổi sang vai Chủ đầu tư (Ban Giao thông) để thấy họ chỉ nhìn thấy dự án của mình, rút ngắn tiến độ Cao tốc Mộc Bài 2 tháng, gửi Sở và bảng điều hành của Sở thay đổi tức thì.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">06 · Trình diễn thực tế (Phần 3/6)</div>
+            <h2 class="s-title">Quản lý chi tiết Nguồn cung &amp; Nhu cầu theo tiến độ dự án</h2>
+            <p class="s-sub">Theo dõi sát hạn giấy phép, công suất cấp phép năm và đồng bộ ngay khi chủ đầu tư điều chỉnh tiến độ</p>
+          </div>
+          <span class="badge b-orange">Có video minh họa (25 giây)</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-demo">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card">
+                <h3>1. Hồ sơ Nguồn cung đa dạng</h3>
+                <ul class="clean">
+                  <li>Quản lý đủ <strong>7 loại nguồn:</strong> mỏ trong Thành phố, kho, điểm tập kết, nguồn ngoài tỉnh, nhập khẩu, nạo vét thu hồi và vật liệu thay thế.</li>
+                  <li class="warn">Tự tính <strong>tháng dùng hết công suất năm</strong> (ví dụ Mỏ A1 hết từ tháng 9/2027) và tự loại trừ mỏ đã hết hạn giấy phép khỏi dự báo.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>2. Nhu cầu dự án linh hoạt</h3>
+                <ul class="clean">
+                  <li>Nhập/xuất kế hoạch tháng bằng <strong>file Excel chuẩn</strong>, kiểm tra lỗi từng dòng trước khi lưu.</li>
+                  <li class="green"><strong>Dịch chuyển tiến độ:</strong> rút ngắn hoặc kéo dài tiến độ (như Cao tốc Mộc Bài) → khối lượng từng tháng tự phân bổ lại và gửi Sở kiểm tra tức thời.</li>
+                </ul>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <a class="btn-link" href="../#/nguon-cung" target="_blank" rel="noopener">Mở Nguồn cung ↗</a>
+                <a class="btn-outline" href="../#/nhu-cau" target="_blank" rel="noopener">Mở Nhu cầu dự án ↗</a>
+              </div>
+            </div>
+
+            <div class="media-box">
+              <div class="media-bar">
+                <span class="dots"><i style="background:#f87171;"></i><i style="background:#fbbf24;"></i><i style="background:#4ade80;"></i></span>
+                <span>Video 2: Kiểm tra Mỏ A1 → Chủ đầu tư đổi tiến độ Mộc Bài → Sở nhận tức thì (00:25)</span>
+                <span style="opacity:.8;">HD 720p</span>
+              </div>
+              <div class="media-frame">
+                <video controls preload="metadata" poster="./img/nguon-cung.png" src="./video/clip-2-nguon-nhu-cau.mp4"></video>
+              </div>
+              <div class="media-foot">
+                <span>Chủ đầu tư chỉ thấy các dự án thuộc đơn vị mình; mọi thay đổi đều đánh dấu "Chờ Sở kiểm tra"</span>
+                <span class="badge b-blue">Liên thông tức thời</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 7 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 8: DEMO 4 – THỬ TÌNH HUỐNG & ĐIỀU PHỐI (VIDEO 3 - ĐIỂM NHẤN) ==================== -->
+      <section class="slide" data-title="Demo 4 (Điểm nhấn) – Thử tình huống giả định & Điều phối" data-note="Đây là màn hình quan trọng nhất của buổi trình diễn hôm nay. Thay vì đợi công trình báo thiếu mới chạy xử lý, chuyên viên có thể giả định trước: nếu Mỏ đá A1 dừng 30 ngày thì sao? Phần mềm lập tức xếp hạng công trình bị thiếu trước, tính đúng lượng thiếu thêm, đề xuất nguồn bù gần nhất còn dư mà không lấy vào phần của công trình khác, rồi tách rõ quy trình Chuyên viên lập – Lãnh đạo duyệt.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker"><span class="badge b-orange" style="font-size:11px;">ĐIỂM NHẤN ĐIỀU HÀNH</span> 07 · Trình diễn thực tế (Phần 4/6)</div>
+            <h2 class="s-title">Thử tình huống giả định &amp; Đề xuất phương án điều phối</h2>
+            <p class="s-sub">Chủ động xử lý trước kịch bản đứt gãy nguồn cung — quyết định cuối cùng vẫn thuộc thẩm quyền lãnh đạo</p>
+          </div>
+          <span class="badge b-orange">Có video minh họa (19 giây)</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-demo">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card">
+                <h3>Quy trình điều phối 4 bước trong video</h3>
+                <ul class="clean">
+                  <li class="red"><strong>Bước 1 – Đặt giả định:</strong> chọn <em>“Mỏ đá Minh họa A1 dừng 30 ngày từ tháng 4/2027”</em> (hoặc kết hợp nhiều kịch bản: dự án đẩy nhanh, mỏ nâng công suất).</li>
+                  <li class="warn"><strong>Bước 2 – Nhận diện tác động:</strong> chỉ rõ 3 công trình bị ảnh hưởng theo thứ tự thiếu trước (Vành đai 3, Mộc Bài, Vành đai 2) và lượng thiếu thêm (44 nghìn m³).</li>
+                  <li><strong>Bước 3 – Gợi ý nguồn bù an toàn:</strong> ưu tiên nguồn gần nhất còn dư (Kho đá K1 cách 25 km, bù đủ 100% cho Vành đai 3) <strong>mà không lấy vào phần đã giao cho công trình khác</strong>.</li>
+                  <li class="green"><strong>Bước 4 – Phân quyền duyệt chặt chẽ:</strong> Chuyên viên lập phương án trình duyệt; chỉ vai <strong>Lãnh đạo Sở</strong> mới duyệt được và dự báo lập tức tính lại.</li>
+                </ul>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <a class="btn-link" style="background:#f47230;" href="../#/tinh-huong" target="_blank" rel="noopener">Mở Tình huống, điều phối ↗</a>
+              </div>
+            </div>
+
+            <div class="media-box">
+              <div class="media-bar">
+                <span class="dots"><i style="background:#f87171;"></i><i style="background:#fbbf24;"></i><i style="background:#4ade80;"></i></span>
+                <span>Video 3: Giả định Mỏ A1 dừng 30 ngày → Tìm nguồn bù → Lãnh đạo duyệt (00:19)</span>
+                <span style="opacity:.8;">HD 720p</span>
+              </div>
+              <div class="media-frame">
+                <video controls preload="metadata" poster="./img/tinh-huong.png" src="./video/clip-3-tinh-huong-dieu-phoi.mp4"></video>
+              </div>
+              <div class="media-foot">
+                <span>Phương án chỉ tác động vào dự báo chính thức sau khi Lãnh đạo bấm "Duyệt"</span>
+                <span class="badge b-green">Có kiểm soát thẩm quyền</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 8 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 9: DEMO 5 – TRUY XUẤT NGUỒN GỐC QR (VIDEO 4) ==================== -->
+      <section class="slide" data-title="Demo 5 – Truy xuất nguồn gốc QR & Phát hiện 5 bất thường" data-note="Về yêu cầu đối chiếu, truy xuất nguồn gốc hợp pháp: mỗi chuyến xe có một phiếu gắn mã QR. Khi quét mã, phần mềm tự động đối chiếu 3 phía (mỏ xuất – giấy phép – công trình nhận) và tự phát hiện 5 loại gian lận hoặc sai sót phổ biến nhất. Video cũng minh họa trọn vòng đời từ lúc Chủ mỏ lập phiếu (nhập 30 tấn tự quy đổi 20 m³ rời) đến lúc Nhà thầu xác nhận nhận hàng và khóa phiếu không thể quay vòng.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">08 · Trình diễn thực tế (Phần 5/6)</div>
+            <h2 class="s-title">Truy xuất nguồn gốc mã QR &amp; Tự động phát hiện 5 bất thường</h2>
+            <p class="s-sub">Đối chiếu khép kín 3 phía: Giấy phép khai thác – Phiếu xuất tại nguồn – Xác nhận thực nhận tại công trường</p>
+          </div>
+          <span class="badge b-orange">Có video minh họa (30 giây)</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-demo">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="card">
+                <h3>Tự động phát hiện đủ 5 loại bất thường</h3>
+                <ul class="clean" style="gap:7px;">
+                  <li class="red"><strong>Giấy phép hết hạn</strong> tại ngày xuất hàng.</li>
+                  <li class="red"><strong>Xuất vượt công suất</strong> được cấp phép trong năm.</li>
+                  <li class="red"><strong>Khối lượng nhận lớn hơn lượng xuất</strong> (nghi trộn nguồn ngoài).</li>
+                  <li class="red"><strong>Phiếu dùng nhiều lần</strong> (quay vòng phiếu cho nhiều công trình).</li>
+                  <li class="red"><strong>Không rõ nguồn gốc</strong> (nguồn chưa đăng ký hoặc mã phiếu lạ).</li>
+                </ul>
+              </div>
+              <div class="card-tint" style="padding:12px 15px;">
+                <strong style="color:var(--navy); font-size:13.8px;">Chi tiết sát thực tế thi công:</strong>
+                <p style="font-size:13.2px; color:var(--ink2); margin-top:4px; line-height:1.45;">
+                  Chủ mỏ nhập <strong>30 tấn đá</strong> → phần mềm tự quy đổi về chuẩn <strong>20 m³ rời</strong> theo bảng hệ số công khai, sinh mã QR; Nhà thầu quét bằng camera điện thoại (HTTPS) để xác nhận 1 lần duy nhất.
+                </p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <a class="btn-link" href="../#/truy-xuat" target="_blank" rel="noopener">Mở Truy xuất nguồn gốc ↗</a>
+              </div>
+            </div>
+
+            <div class="media-box">
+              <div class="media-bar">
+                <span class="dots"><i style="background:#f87171;"></i><i style="background:#fbbf24;"></i><i style="background:#4ade80;"></i></span>
+                <span>Video 4: Chuyến hợp lệ → Phiếu quay vòng → Lập phiếu QR mới → Nhận hàng (00:30)</span>
+                <span style="opacity:.8;">HD 720p</span>
+              </div>
+              <div class="media-frame">
+                <video controls preload="metadata" poster="./img/truy-xuat.png" src="./video/clip-4-truy-xuat-qr.mp4"></video>
+              </div>
+              <div class="media-foot">
+                <span>Hỗ trợ quét mã QR bằng camera điện thoại (HTTPS) hoặc nhập mã bằng tay</span>
+                <span class="badge b-red">Chặn 5 lỗi gian lận</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 9 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 10: DEMO 6 – BÁO CÁO & CÀI ĐẶT GIỌNG NÓI (VIDEO 5) ==================== -->
+      <section class="slide" data-title="Demo 6 – Báo cáo tổng hợp & Tiện ích giọng nói" data-note="Cuối cùng là hệ thống báo cáo và cài đặt. Bốn bảng báo cáo (Cân đối cung–cầu, Theo dự án, Cảnh báo, Phiếu bất thường) luôn đồng nhất 100% số liệu với Bảng điều hành và xuất ra một file Excel nhiều trang tính chỉ bằng 1 nút bấm. Ngoài ra, chuyên viên có thể tự chỉnh ngưỡng cảnh báo đỏ/vàng, kỳ dự báo và giao diện sáng/tối bằng tay hoặc bằng giọng nói tiếng Việt và tiếng Anh.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">09 · Trình diễn thực tế (Phần 6/6)</div>
+            <h2 class="s-title">Báo cáo tổng hợp đồng nhất &amp; Cài đặt linh hoạt</h2>
+            <p class="s-sub">Xuất ngay bộ 4 trang tính Excel phục vụ giao ban và báo cáo định kỳ — tùy chỉnh ngưỡng cảnh báo theo thực tế của Sở</p>
+          </div>
+          <span class="badge b-orange">Có video minh họa (23 giây)</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-demo">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card">
+                <h3>Bộ 4 báo cáo xuất Excel &amp; bản in chuẩn</h3>
+                <ul class="clean">
+                  <li><strong>Cân đối cung – cầu:</strong> khớp tuyệt đối với 4 thẻ trên Bảng điều hành.</li>
+                  <li><strong>Theo từng dự án:</strong> nhu cầu, lượng đã có nguồn, còn thiếu và tỷ lệ đáp ứng.</li>
+                  <li><strong>Danh sách cảnh báo:</strong> ghi rõ tháng bắt đầu thiếu, khả năng bù và nguyên nhân.</li>
+                  <li><strong>Phiếu bất thường:</strong> tổng hợp các chuyến hàng vi phạm để thanh tra, đối chiếu.</li>
+                </ul>
+              </div>
+              <div class="card-tint" style="padding:13px 16px;">
+                <strong style="color:var(--navy); font-size:14px;">Cài đặt ngưỡng &amp; Điều khiển giọng nói</strong>
+                <p style="font-size:13.2px; color:var(--ink2); margin-top:4px; line-height:1.45;">
+                  Sở tự điều chỉnh ngưỡng đỏ/vàng (mặc định &lt;80% đỏ, &lt;100% vàng), kỳ 3/6/12 tháng, giao diện sáng/tối — hỗ trợ cả <strong>ra lệnh giọng nói Việt – Anh</strong> có đọc xác nhận lại và nút khôi phục nhanh trước mỗi buổi trình diễn.
+                </p>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <a class="btn-link" href="../#/bao-cao" target="_blank" rel="noopener">Mở Báo cáo ↗</a>
+                <a class="btn-outline" href="../#/cai-dat" target="_blank" rel="noopener">Mở Cài đặt ↗</a>
+              </div>
+            </div>
+
+            <div class="media-box">
+              <div class="media-bar">
+                <span class="dots"><i style="background:#f87171;"></i><i style="background:#fbbf24;"></i><i style="background:#4ade80;"></i></span>
+                <span>Video 5: Xem 4 báo cáo Excel &amp; Thử lệnh cài đặt giọng nói Việt – Anh (00:23)</span>
+                <span style="opacity:.8;">HD 720p</span>
+              </div>
+              <div class="media-frame">
+                <video controls preload="metadata" poster="./img/bao-cao.png" src="./video/clip-5-bao-cao-giong-noi.mp4"></video>
+              </div>
+              <div class="media-foot">
+                <span>1 nút bấm xuất file Excel gồm đủ 4 trang tính và hỗ trợ in ấn sạch trên khổ A4</span>
+                <span class="badge b-green">Khớp số 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 10 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 11: VIDEO TỔNG HỢP TRỌN KỊCH BẢN ==================== -->
+      <section class="slide" data-title="Video trình diễn trọn kịch bản (01:57)" data-note="Slide này gom trọn toàn bộ kịch bản trình diễn 5 phân cảnh vào một video duy nhất dài gần 2 phút, chạy hoàn toàn ngoại tuyến để dự phòng rủi ro mạng tại phòng họp hoặc gửi đính kèm hồ sơ cho lãnh đạo xem nhanh. Anh/chị có thể bấm vào bất kỳ 1 trong 5 mốc bên dưới để nhảy thẳng tới phân cảnh cần xem lại.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">10 · Video tổng hợp dự phòng</div>
+            <h2 class="s-title">Toàn cảnh kịch bản vận hành phần mềm (01 phút 57 giây)</h2>
+            <p class="s-sub">Bấm chọn bất kỳ phân cảnh nào bên dưới để nhảy trực tiếp — chạy mượt ngay cả khi phòng họp không có Internet</p>
+          </div>
+          <a class="btn-link" href="./video/demo-tong-hop.mp4" download="demo-dieu-phoi-vlxd-tphcm.mp4">Tải video (.mp4 · 3,2 MB)</a>
+        </header>
+        <div class="s-body" style="justify-content:flex-start; padding-top:14px;">
+          <div class="media-box" style="max-width:790px; width:100%; margin:0 auto;">
+            <div class="media-frame">
+              <video id="full-video" controls preload="metadata" poster="./img/dieu-hanh.png" src="./video/demo-tong-hop.mp4"></video>
+            </div>
+          </div>
+          <div class="chap-list" id="chap-list">
+            <button type="button" class="chap-btn active" data-t="0"><div class="chap-time">00:00 · Cảnh 1</div><div class="chap-name">Bảng điều hành &amp; Bản đồ TP.HCM</div></button>
+            <button type="button" class="chap-btn" data-t="21.5"><div class="chap-time">00:21 · Cảnh 2</div><div class="chap-name">Nguồn cung &amp; Chủ đầu tư đổi tiến độ</div></button>
+            <button type="button" class="chap-btn" data-t="46.2"><div class="chap-time">00:46 · Cảnh 3</div><div class="chap-name">Mỏ dừng 30 ngày &amp; Lãnh đạo duyệt</div></button>
+            <button type="button" class="chap-btn" data-t="64.7"><div class="chap-time">01:05 · Cảnh 4</div><div class="chap-name">Truy xuất QR &amp; Lập/nhận phiếu</div></button>
+            <button type="button" class="chap-btn" data-t="94.2"><div class="chap-time">01:34 · Cảnh 5</div><div class="chap-name">Báo cáo Excel &amp; Cài đặt giọng nói</div></button>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 11 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 12: MINH BẠCH CÁCH TÍNH & PHẠM VI ==================== -->
+      <section class="slide" data-title="Minh bạch nguyên tắc tính toán & Phạm vi bản chạy thử" data-note="Với cơ quan quản lý nhà nước, tính minh bạch của phép tính và phạm vi triển khai rất quan trọng. Bên trái trình bày rõ công thức cân đối cung–cầu và quy đổi đơn vị để chuyên viên hoàn toàn kiểm chứng lại được bằng tay. Bên phải tách rạch ròi phần đã làm trong bản chạy thử và phần thuộc lộ trình giai đoạn dùng thật — tuyệt đối không ghi quá những gì chưa có.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">11 · Độ tin cậy &amp; Phạm vi rõ ràng</div>
+            <h2 class="s-title">Nguyên tắc tính toán minh bạch &amp; Phân định rõ phạm vi</h2>
+            <p class="s-sub">Mọi cảnh báo đều kiểm chứng được bằng phép tính tay; tách bạch rạch ròi giữa bản chạy thử và giai đoạn vận hành chính thức</p>
+          </div>
+          <span class="badge b-blue">48 bài kiểm thử tự động đạt 100%</span>
+        </header>
+        <div class="s-body">
+          <div class="grid-2">
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <h3>Cách phần mềm tính toán (kiểm chứng được bằng tay)</h3>
+                <ul class="clean" style="margin-top:10px;">
+                  <li><strong>Cung khả dụng tháng</strong> = Tồn kho đầu kỳ + phần nhỏ hơn giữa (Năng lực khai thác tháng) và (Công suất giấy phép còn lại trong năm) − Lượng đã cam kết ngoài hệ thống.</li>
+                  <li><strong>Ưu tiên công trình:</strong> khi nguồn không đủ, công trình có mức ưu tiên cao hơn được cấp trước; cùng mức thì chia theo tỷ lệ. Tồn dư cuối tháng chuyển sang tháng sau.</li>
+                  <li><strong>Quy đổi đơn vị chuẩn:</strong> quy đổi rõ ràng giữa <em>m³ rời</em>, <em>m³ nguyên khối</em> và <em>tấn</em> (hiển thị công khai bảng hệ số để người trong nghề kiểm tra).</li>
+                  <li><strong>Dữ liệu minh bạch:</strong> số tổng hợp 2026 và nhu cầu Vành đai 3, Mộc Bài ghi rõ nguồn báo chí; toàn bộ tên mỏ &amp; phiếu giả lập đều gắn nhãn <em>“Minh họa”</em>, không gán tình huống xấu cho doanh nghiệp thật.</li>
+                </ul>
+              </div>
+              <div style="margin-top:14px; padding:10px 14px; border-radius:8px; background:#edf5fc; font-size:13px; color:var(--navy);">
+                <strong>Nguyên tắc cốt lõi:</strong> Mỗi cảnh báo đều in rõ <em>vì sao xảy ra</em> để chuyên viên rà soát, phần mềm không phải “hộp đen”.
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card" style="border-left:4px solid var(--good); flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <h3 style="margin:0;">Đã hoàn thiện trong bản chạy thử</h3>
+                  <span class="badge b-green">Đang chạy thật</span>
+                </div>
+                <ul class="clean" style="gap:7px;">
+                  <li class="green">Đủ 9 màn hình nghiệp vụ trên máy tính &amp; điện thoại.</li>
+                  <li class="green">Bản đồ TP.HCM sau sáp nhập, chạy ngoại tuyến, chuẩn chủ quyền.</li>
+                  <li class="green">Mô phỏng tình huống, đề xuất nguồn bù, tách quyền lập &amp; duyệt.</li>
+                  <li class="green">Truy xuất QR 3 phía, phát hiện đủ 5 loại bất thường, nhập/xuất Excel.</li>
+                </ul>
+              </div>
+              <div class="card" style="border-left:4px solid var(--orange); flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <h3 style="margin:0;">Lộ trình bổ sung ở giai đoạn dùng thật</h3>
+                  <span class="badge b-orange">Theo yêu cầu Sở</span>
+                </div>
+                <ul class="clean" style="gap:7px;">
+                  <li class="warn">Tài khoản đăng nhập thật, phân quyền sâu, máy chủ cơ sở dữ liệu tập trung và nhật ký kiểm toán đầy đủ.</li>
+                  <li class="warn">Kết nối chia sẻ dữ liệu với hệ thống của Thành phố, ngành Nông nghiệp &amp; Môi trường.</li>
+                  <li class="warn">Tích hợp trạm cân, định vị phương tiện, ký số văn bản, theo dõi biến động giá vật liệu và ứng dụng di động riêng.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 12 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 13: HIỆN TRẠNG, AN TOÀN THÔNG TIN & LỘ TRÌNH 2027-2029 ==================== -->
+      <section class="slide" data-title="Hiện trạng sản phẩm, An toàn thông tin & Lộ trình 2027–2029" data-note="Slide này trả lời thẳng thắn hai mối quan tâm lớn nhất của Sở: thứ nhất là mức độ sẵn sàng của sản phẩm theo Nghị định 224/2026 và lộ trình 9 tháng trước quý 4/2027; thứ hai là cam kết an toàn thông tin, máy chủ trong nước và quyền sở hữu trọn vẹn dữ liệu của Sở Xây dựng TP.HCM.">
+        <header class="s-head">
+          <div>
+            <div class="s-kicker">12 · Khả năng triển khai &amp; Cam kết</div>
+            <h2 class="s-title">Hiện trạng, An toàn thông tin &amp; Lộ trình 2027–2029</h2>
+            <p class="s-sub">Trình bày trung thực năng lực hiện có — lộ trình rõ ràng, khả thi cho giai đoạn thuê dịch vụ 27 tháng</p>
+          </div>
+          <span class="badge b-blue">Giai đoạn thuê dự kiến: Q4/2027 – 2029</span>
+        </header>
+        <div class="s-body" style="gap:18px;">
+          <div class="grid-2" style="height:auto;">
+            <div class="card">
+              <h3>Hiện trạng trung thực theo Nghị định 224/2026</h3>
+              <ul class="clean">
+                <li><strong>Nền tảng sẵn có:</strong> Công ty CIC đã có nền tảng quản lý dự án xây dựng đang vận hành thực tế.</li>
+                <li class="warn"><strong>Phân hệ vật liệu xây dựng:</strong> là phần mở rộng chuyên sâu, hiện đã có <strong>bản chạy thử hoạt động đầy đủ 9 màn hình</strong> (chưa triển khai thương mại đại trà ở đơn vị khác).</li>
+                <li class="green"><strong>Sẵn sàng cho cả 2 phương án của Sở:</strong> phối hợp vận hành thử, hoàn thiện công bố chính thức trong 9 tháng tới hoặc tham gia đóng góp bài toán nếu Sở xây dựng kế hoạch thuê dịch vụ đặt hàng riêng.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Cam kết An toàn thông tin &amp; Chủ quyền dữ liệu</h3>
+              <ul class="clean">
+                <li class="green"><strong>Hạ tầng trong nước:</strong> máy chủ đặt tại trung tâm dữ liệu đạt chuẩn tại Việt Nam, sao lưu tự động định kỳ.</li>
+                <li class="green"><strong>Kiểm soát truy cập chặt:</strong> phân quyền đến từng đơn vị/dự án/mỏ, lưu vết đầy đủ lịch sử thay đổi số liệu.</li>
+                <li class="green"><strong>Dữ liệu thuộc về Sở:</strong> toàn bộ dữ liệu thuộc quyền sở hữu của Sở Xây dựng TP.HCM; cam kết xuất và bàn giao nguyên vẹn 100% khi kết thúc thời hạn thuê.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:10px; text-transform:uppercase; letter-spacing:.05em;">Lộ trình hoàn thiện và cung cấp dịch vụ</div>
+            <div class="grid-4">
+              <div class="card" style="border-top:4px solid var(--brand);">
+                <div class="badge b-blue" style="margin-bottom:8px;">Quý 1 / 2027</div>
+                <h3 style="font-size:15px;">Tiếp thu &amp; tinh chỉnh</h3>
+                <p style="font-size:13.2px; color:var(--ink2);">Trình bày trực tiếp với Sở, đối chiếu đầy đủ yêu cầu kỹ thuật chính thức và tinh chỉnh nghiệp vụ sát thực tế TP.HCM.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--sky);">
+                <div class="badge b-blue" style="margin-bottom:8px;">Quý 2 / 2027</div>
+                <h3 style="font-size:15px;">Hoàn thiện bản dùng thật</h3>
+                <p style="font-size:13.2px; color:var(--ink2);">Xây dựng máy chủ cơ sở dữ liệu tập trung, đăng nhập phân quyền thật, nhật ký kiểm toán và kiểm thử tải.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--orange);">
+                <div class="badge b-orange" style="margin-bottom:8px;">Quý 3 / 2027</div>
+                <h3 style="font-size:15px;">Thí điểm &amp; kiểm định ATTT</h3>
+                <p style="font-size:13.2px; color:var(--ink2);">Thí điểm trên một số công trình trọng điểm và nguồn cung; hoàn tất đánh giá an toàn thông tin và công bố sản phẩm.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--good); background:#f5fbf6;">
+                <div class="badge b-green" style="margin-bottom:8px;">Q4/2027 – 2029</div>
+                <h3 style="font-size:15px;">Vận hành dịch vụ 27 tháng</h3>
+                <p style="font-size:13.2px; color:var(--ink2);">Cung cấp dịch vụ chính thức, đào tạo chủ đầu tư/mỏ/nhà thầu, hỗ trợ vận hành 24/7 và mở rộng kết nối liên ngành.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="s-foot"><span><strong>CIC – Điều phối vật liệu xây dựng</strong> · Trình bày trước Sở Xây dựng TP.HCM</span><span>Trang 13 / 14</span></footer>
+      </section>
+
+      <!-- ==================== SLIDE 14: KẾT LUẬN & TRẢI NGHIỆM TRỰC TIẾP ==================== -->
+      <section class="slide dark-cover" data-title="Kết luận & Mời trải nghiệm trực tiếp" data-note="Xin trân trọng cảm ơn Lãnh đạo và các chuyên viên Sở Xây dựng TP.HCM đã lắng nghe. Chúng tôi kính mời anh/chị quét mã QR ngay trên màn hình để trực tiếp thao tác thử bản trình diễn trên điện thoại hoặc máy tính, và rất mong nhận được danh sách yêu cầu kỹ thuật gốc cùng các góp ý nghiệp vụ để tiếp tục hoàn thiện sát nhất với nhu cầu của Thành phố.">
+        <div style="flex:1; padding: 50px 64px 36px; display:grid; grid-template-columns: 1fr 440px; gap: 42px; align-items: center;">
+          <div>
+            <div style="font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#93c5fd; font-weight:700; margin-bottom:12px;">Kết luận &amp; Đề xuất bước tiếp theo</div>
+            <h2 style="font-size:40px; font-weight:800; line-height:1.18; margin-bottom:22px;">Sẵn sàng vận hành thử &amp;<br />đồng hành cùng Sở Xây dựng TP.HCM</h2>
+
+            <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:28px;">
+              <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 18px;">
+                <strong style="color:#fde68a; font-size:15.5px;">1. Tập trung &amp; nhất quán số liệu toàn Thành phố</strong>
+                <div style="font-size:14px; color:#dbe9f5; margin-top:3px;">Nối liền dữ liệu nguồn cung (mỏ, kho, ngoài tỉnh, nạo vét) với tiến độ thực tế của từng công trình trọng điểm.</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 18px;">
+                <strong style="color:#fde68a; font-size:15.5px;">2. Điều hành chủ động thay vì xử lý bị động</strong>
+                <div style="font-size:14px; color:#dbe9f5; margin-top:3px;">Cảnh báo sớm 3–12 tháng, thử kịch bản đứt gãy nguồn cung và gợi ý phương án bù có kiểm soát thẩm quyền.</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 18px;">
+                <strong style="color:#fde68a; font-size:15.5px;">3. Minh bạch nguồn gốc &amp; giảm tải báo cáo</strong>
+                <div style="font-size:14px; color:#dbe9f5; margin-top:3px;">Quét QR chặn 5 lỗi bất thường; xuất nhanh bộ 4 báo cáo Excel phục vụ lãnh đạo Thành phố và Bộ Xây dựng.</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; align-items:center;">
+              <a class="btn-link" style="background:#f47230; padding:11px 20px; font-size:14.5px;" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở bản trình diễn trực tiếp ↗</a>
+              <button class="cbtn" style="height:41px; padding:0 16px; font-size:14px;" onclick="window.print()">In / Lưu bản PDF</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:16px; padding:18px; text-align:center;">
+              <div style="background:#fff; border-radius:10px; padding:10px; display:inline-block; margin-bottom:10px;">
+                <img src="./img/qr-demo.png" alt="Mã QR bản trình diễn" style="width:154px; height:154px; display:block;" />
+              </div>
+              <div style="font-size:14px; font-weight:700;">Bản trình diễn</div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:3px; word-break:break-all;">nhhacic.github.io/ql-vlxd/</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:16px; padding:18px; text-align:center;">
+              <div style="background:#fff; border-radius:10px; padding:10px; display:inline-block; margin-bottom:10px;">
+                <img src="./img/qr-slide.png" alt="Mã QR bộ slide" style="width:154px; height:154px; display:block;" />
+              </div>
+              <div style="font-size:14px; font-weight:700;">Bộ slide &amp; video</div>
+              <div style="font-size:11.5px; color:#cbd5e1; margin-top:3px; word-break:break-all;">.../ql-vlxd/trinh-bay/</div>
+            </div>
+            <div style="grid-column: 1 / -1; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:14px 18px; font-size:13.2px; color:#dbe9f5; line-height:1.5;">
+              <strong style="color:#ffffff;">Trân trọng cảm ơn &amp; kính mong nhận góp ý!</strong><br />
+              Công ty CIC sẵn sàng tổ chức buổi vận hành thử theo kịch bản riêng của Phòng Kinh tế và Vật liệu xây dựng – Sở Xây dựng TP.HCM.
+            </div>
+          </div>
+        </div>
+        <footer style="padding: 14px 64px; border-top:1px solid rgba(255,255,255,0.14); display:flex; justify-content:space-between; font-size:13px; color:#b8cfe2;">
+          <span>CIC – Điều phối vật liệu xây dựng TP.HCM</span>
+          <span>Trang 14 / 14</span>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Bảng ghi chú thuyết trình (bấm phím N để mở/đóng) -->
+  <div id="notes-panel" aria-live="polite">
+    <h4>Ghi chú thuyết trình cho người trình bày (bấm N để ẩn)</h4>
+    <div id="notes-text"></div>
+  </div>
+
+  <!-- Thanh điều khiển dưới đáy -->
+  <div id="controls">
+    <div class="ctrl-group">
+      <button class="cbtn" id="btn-prev" title="Trang trước (←)">← Trước</button>
+      <span id="counter">1 / 14</span>
+      <button class="cbtn primary" id="btn-next" title="Trang tiếp (→ hoặc Space)">Sau →</button>
+    </div>
+    <div class="ctrl-group" style="font-size:13px; color:#9eb5c9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:420px;" id="cur-title"></div>
+    <div class="ctrl-group">
+      <button class="cbtn" id="btn-grid" title="Xem toàn bộ 14 trang (G)">Lưới (G)</button>
+      <button class="cbtn" id="btn-notes" title="Ghi chú thuyết trình (N)">Ghi chú (N)</button>
+      <button class="cbtn" id="btn-full" title="Toàn màn hình (F)">Toàn màn hình</button>
+      <button class="cbtn" id="btn-print" title="In hoặc lưu thành PDF">In / PDF</button>
+      <a class="cbtn" style="background:#f47230; border-color:#f47230; color:#fff;" href="../#/dieu-hanh" target="_blank" rel="noopener">Mở Demo ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- Lưới tổng quan 14 slide -->
+<div id="grid-modal" role="dialog" aria-label="Danh sách các trang trình bày">
+  <div class="grid-top">
+    <div>
+      <h2 style="font-size:20px; font-weight:700;">Tổng quan 14 trang trình bày</h2>
+      <p style="font-size:13px; color:#9db2c5; margin-top:2px;">Bấm vào trang bất kỳ để chuyển nhanh · Nhấn Esc để đóng</p>
+    </div>
+    <button class="cbtn" id="btn-close-grid">Đóng (Esc)</button>
+  </div>
+  <div id="grid-items"></div>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const scaler = document.getElementById('scaler');
+  const viewport = document.getElementById('viewport');
+  const counter = document.getElementById('counter');
+  const curTitle = document.getElementById('cur-title');
+  const progressBar = document.getElementById('progress-bar');
+  const notesPanel = document.getElementById('notes-panel');
+  const notesText = document.getElementById('notes-text');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnNotes = document.getElementById('btn-notes');
+  const gridModal = document.getElementById('grid-modal');
+  const gridItems = document.getElementById('grid-items');
+
+  let idx = 0;
+
+  function fit() {
+    const padX = 28, padY = 20;
+    const vw = Math.max(320, viewport.clientWidth - padX);
+    const vh = Math.max(200, viewport.clientHeight - padY);
+    const scale = Math.min(vw / 1280, vh / 720);
+    scaler.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fit);
+
+  function pauseAllVideos() {
+    document.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch {} });
+  }
+
+  function renderGrid() {
+    gridItems.innerHTML = slides.map((s, i) => `
+      <button type="button" class="gcard ${i === idx ? 'current' : ''}" data-go="${i}">
+        <div class="gcard-num">Trang ${String(i + 1).padStart(2, '0')} / ${slides.length}</div>
+        <div class="gcard-title">${s.dataset.title || ''}</div>
+        <div class="gcard-meta">${s.querySelector('video') ? '● Có video minh họa' : s.querySelector('img[src*="/img/ban-do"]') ? '● Ảnh bản đồ thực tế' : '● Nội dung trình bày'}</div>
+      </button>`).join('');
+    gridItems.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+      goTo(Number(b.dataset.go));
+      gridModal.classList.remove('open');
+    }));
+  }
+
+  function goTo(n, pushHash = true) {
+    const next = Math.max(0, Math.min(slides.length - 1, n));
+    if (next !== idx) pauseAllVideos();
+    slides[idx].classList.remove('active');
+    idx = next;
+    slides[idx].classList.add('active');
+    counter.textContent = `${idx + 1} / ${slides.length}`;
+    curTitle.textContent = slides[idx].dataset.title || '';
+    notesText.textContent = slides[idx].dataset.note || '';
+    progressBar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    btnPrev.disabled = idx === 0;
+    btnNext.disabled = idx === slides.length - 1;
+    if (pushHash) history.replaceState(null, '', `#s${idx + 1}`);
+    fit();
+  }
+  window.goTo = goTo;
+
+  btnPrev.addEventListener('click', () => goTo(idx - 1));
+  btnNext.addEventListener('click', () => goTo(idx + 1));
+  btnNotes.addEventListener('click', () => {
+    notesPanel.classList.toggle('open');
+    btnNotes.classList.toggle('on', notesPanel.classList.contains('open'));
+    setTimeout(fit, 30);
+  });
+  document.getElementById('btn-grid').addEventListener('click', () => { renderGrid(); gridModal.classList.add('open'); });
+  document.getElementById('btn-close-grid').addEventListener('click', () => gridModal.classList.remove('open'));
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-full').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  // Nút nhảy phân cảnh trên video tổng hợp (Slide 11)
+  const fullVid = document.getElementById('full-video');
+  const chapBtns = [...document.querySelectorAll('.chap-btn')];
+  chapBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const t = Number(b.dataset.t);
+      fullVid.currentTime = t;
+      fullVid.play().catch(() => {});
+      chapBtns.forEach((x) => x.classList.toggle('active', x === b));
+    });
+  });
+  fullVid.addEventListener('timeupdate', () => {
+    const t = fullVid.currentTime;
+    let cur = chapBtns[0];
+    for (const b of chapBtns) if (t >= Number(b.dataset.t) - 0.3) cur = b;
+    chapBtns.forEach((x) => x.classList.toggle('active', x === cur));
+  });
+
+  // Phím tắt trình chiếu
+  window.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if (e.key === 'Escape') { gridModal.classList.remove('open'); return; }
+    if (gridModal.classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target.tagName !== 'VIDEO' && e.target.tagName !== 'BUTTON')) {
+      e.preventDefault(); goTo(idx + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); goTo(idx - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); goTo(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); goTo(slides.length - 1);
+    } else if (e.key === 'n' || e.key === 'N') {
+      btnNotes.click();
+    } else if (e.key === 'g' || e.key === 'G') {
+      renderGrid(); gridModal.classList.toggle('open');
+    } else if (e.key === 'f' || e.key === 'F') {
+      document.getElementById('btn-full').click();
+    }
+  });
+
+  // Vuốt cảm ứng cho máy tính bảng / điện thoại
+  let touchX = null;
+  viewport.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 55) goTo(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // Khởi tạo từ hash (#s5) nếu có
+  const m = /^#s(\d+)$/.exec(location.hash);
+  goTo(m ? Number(m[1]) - 1 : 0, false);
+  fit();
+</script>
+</body>
+</html>

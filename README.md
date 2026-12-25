@@ -5,6 +5,7 @@ Bản demo giới thiệu với Sở Xây dựng TP.HCM: quản lý cung – c�
 ## Mở phần mềm
 
 - **Chạy trực tuyến (HTTPS):** https://nhhacic.github.io/ql-vlxd/ (tự động cập nhật khi đẩy mã lên nhánh `main`).
+- **Slide trình bày Sở Xây dựng kèm video minh họa:** https://nhhacic.github.io/ql-vlxd/trinh-bay/ (chạy ngoại tuyến được trong `public/trinh-bay/`).
 - **Chạy ngoại tuyến trên máy:** cần Node.js 22 trở lên. Lần đầu chạy `npm install`, sau đó:
 
 ```bash
