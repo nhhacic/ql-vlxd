@@ -1030,18 +1030,18 @@
         </div>`)
     },
 
-    /* 13 · HIỆN TRẠNG, ATTT & LỘ TRÌNH 2027-2029 */
+    /* 13 · HIỆN TRẠNG, ATTT & LỘ TRÌNH TRIỂN KHAI */
     {
-      key: 'roadmap', title: 'Hiện trạng, An toàn thông tin & Lộ trình 2027–2029', part: 'Chặng 3 · Phạm vi & Lộ trình', seconds: 50, transition: 'slide',
-      note: 'Chúng tôi trình bày thẳng thắn đúng tinh thần Nghị định 224/2026: CIC có nền tảng quản lý dự án đang vận hành thực tế, còn phân hệ vật liệu là phần mở rộng đã có bản chạy thử hoạt động đầy đủ — không ghi quá là đã có khách hàng dùng phân hệ này. Từ nay đến quý 4/2027 còn 9 tháng, đủ để thí điểm, kiểm định an toàn thông tin và công bố sản phẩm chính thức.',
-      html: () => brandFrame('Hiện trạng, ATTT & Lộ trình 2027–2029', 13, 3, `
+      key: 'roadmap', title: 'Hiện trạng, An toàn thông tin & Lộ trình triển khai', part: 'Chặng 3 · Phạm vi & Lộ trình', seconds: 50, transition: 'slide',
+      note: 'Chúng tôi trình bày thẳng thắn đúng tinh thần Nghị định 224/2026: CIC có nền tảng quản lý dự án đang vận hành thực tế, còn phân hệ vật liệu là phần mở rộng đã có bản chạy thử hoạt động đầy đủ. Về tiến độ: hai giai đoạn đầu phía CIC làm chủ công nghệ nên chỉ cần khoảng 4 đến 6 tuần để chốt yêu cầu và hoàn thiện bản dùng thật; còn giai đoạn thí điểm, kiểm định an toàn thông tin và vận hành chính thức 27 tháng sẽ bám theo lịch phối hợp và kế hoạch thuê dịch vụ của Sở Xây dựng TP.HCM.',
+      html: () => brandFrame('Hiện trạng, ATTT & Lộ trình triển khai', 13, 3, `
         <div class="g2" style="margin-bottom:24px;">
           <div class="hv-card hv-fx hv-fx-left" style="padding:24px 28px;">
             <h3 class="hv-h3">Hiện trạng trung thực theo Nghị định 224/2026</h3>
             <ul class="hv-list" style="gap:12px;">
               <li class="hv-bullet"><span><b>Nền tảng sẵn có:</b> Công ty CIC có nền tảng quản lý dự án xây dựng đang vận hành thực tế.</span></li>
               <li class="hv-bullet b-orange"><span><b>Phân hệ vật liệu xây dựng:</b> phần mở rộng chuyên sâu, hiện đã có <b>bản chạy thử đủ 9 màn hình</b> (chưa công bố thương mại đại trà).</span></li>
-              <li class="hv-bullet b-green"><span><b>Linh hoạt theo định hướng Sở:</b> sẵn sàng thí điểm hoàn thiện trước Q4/2027 hoặc góp ý kỹ thuật cho kế hoạch thuê dịch vụ đặt hàng riêng.</span></li>
+              <li class="hv-bullet b-green"><span><b>Sẵn sàng đáp ứng nhanh:</b> chủ động hoàn thiện bản dùng thật trong <b>4–6 tuần</b> ngay sau khi chốt yêu cầu với Sở.</span></li>
             </ul>
           </div>
           <div class="hv-card hv-fx hv-fx-right" style="--d:140ms; padding:24px 28px;">
@@ -1056,20 +1056,23 @@
 
         <div class="hv-fx hv-fx-up" style="--d:300ms;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <span style="font-size:18px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:1.4px;">Lộ trình hoàn thiện &amp; cung cấp dịch vụ</span>
-            <span class="hv-chip hv-chip-o" style="font-size:17px;">Thời gian thuê dự kiến: 27 tháng (Q4/2027 – 2029)</span>
+            <span style="font-size:18px; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:1.4px;">Lộ trình triển khai gọn: CIC chủ động hoàn thiện sớm · các bước sau theo lịch Sở</span>
+            <span class="hv-chip hv-chip-o" style="font-size:17px;">Gói thuê dự kiến: 27 tháng (Q4/2027 – 2029)</span>
           </div>
           <div class="g4">
             ${[
-              ['Quý 1 / 2027', 'var(--navy)', 'Tiếp thu & tinh chỉnh', 'Đối chiếu danh sách yêu cầu kỹ thuật gốc của Sở, hiệu chỉnh nghiệp vụ và mẫu báo cáo sát thực tế TP.HCM.'],
-              ['Quý 2 / 2027', 'var(--cyan)', 'Hoàn thiện bản dùng thật', 'Triển khai cơ sở dữ liệu tập trung, đăng nhập phân quyền thật, nhật ký kiểm toán và kiểm thử tải.'],
-              ['Quý 3 / 2027', 'var(--orange)', 'Thí điểm & kiểm định ATTT', 'Vận hành thử với một số công trình trọng điểm và nguồn cung; đánh giá an toàn thông tin và công bố sản phẩm.'],
-              ['Q4/2027 – 2029', 'var(--good)', 'Vận hành dịch vụ 27 tháng', 'Cung cấp dịch vụ chính thức, đào tạo đơn vị sử dụng, hỗ trợ 24/7 và mở rộng kết nối liên ngành.'],
-            ].map(([q, c, t, d], i) => `
-              <div class="hv-card" style="padding:22px 24px; border-top:6px solid ${c}; ${i === 3 ? 'background:#F6FCF7;' : ''}">
-                <span style="display:inline-block; padding:5px 14px; border-radius:999px; background:${c}; color:#fff; font-size:16px; font-weight:700; margin-bottom:12px;">${q}</span>
-                <div style="font-size:22px; font-weight:700; color:var(--navy); margin-bottom:8px;">${t}</div>
-                <p style="font-size:18px; color:var(--body); line-height:1.4;">${d}</p>
+              ['GĐ 1 · 1–2 tuần', 'Chủ động CIC', 'var(--navy)', 'Chốt nghiệp vụ với Sở', 'Đối chiếu danh sách yêu cầu kỹ thuật gốc, chuẩn hóa biểu mẫu, quy trình và bộ báo cáo sát thực tế TP.HCM.'],
+              ['GĐ 2 · 3–4 tuần', 'Chủ động CIC', 'var(--cyan)', 'Hoàn thiện bản dùng thật', 'Chuyển sang cơ sở dữ liệu tập trung, đăng nhập phân quyền thật, nhật ký kiểm toán và sẵn sàng môi trường thí điểm.'],
+              ['GĐ 3 · Theo lịch Sở', 'Phụ thuộc SXD', 'var(--orange)', 'Thí điểm & kiểm định ATTT', 'Thí điểm trên các công trình và nguồn cung Sở chỉ định; đánh giá an toàn thông tin và công bố sản phẩm chính thức.'],
+              ['GĐ 4 · 27 tháng', 'Theo kế hoạch SXD', 'var(--good)', 'Vận hành chính thức', 'Cung cấp dịch vụ (dự kiến Q4/2027 – 2029), đào tạo các đơn vị sử dụng, hỗ trợ 24/7 và mở rộng kết nối liên ngành.'],
+            ].map(([q, own, c, t, d], i) => `
+              <div class="hv-card" style="padding:20px 22px; border-top:6px solid ${c}; ${i === 3 ? 'background:#F6FCF7;' : ''}">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                  <span style="display:inline-block; padding:5px 12px; border-radius:999px; background:${c}; color:#fff; font-size:15.5px; font-weight:700;">${q}</span>
+                  <span style="font-size:14.5px; font-weight:700; color:var(--muted);">${own}</span>
+                </div>
+                <div style="font-size:21.5px; font-weight:700; color:var(--navy); margin-bottom:7px;">${t}</div>
+                <p style="font-size:17.8px; color:var(--body); line-height:1.38;">${d}</p>
               </div>`).join('')}
           </div>
         </div>`)

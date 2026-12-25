@@ -153,12 +153,12 @@ Phần dựng demo do tôi (Claude) làm, ước khoảng **1–2 giờ**, gồm
 
 ### Sau khi nộp
 
-| Giai đoạn | Mục tiêu | Điều kiện để đi tiếp |
-|---|---|---|
-| Quý 1/2027 | Trình bày với Sở, chỉnh theo góp ý | Sở mời hoặc có phản hồi tích cực |
-| Quý 2/2027 | Bản dùng thật: tài khoản, phân quyền, lưu trữ, nhật ký thay đổi | Có ít nhất một đơn vị đồng ý dùng thử |
-| Quý 3/2027 | Dùng thử với vài công trình và nguồn cung; kiểm tra an toàn thông tin; công bố sản phẩm | Dùng thử đạt yêu cầu |
-| Quý 4/2027 – 2029 | Cung cấp dịch vụ 27 tháng nếu được chọn | Theo kết quả lựa chọn của Sở |
+| Giai đoạn | Thời lượng / Chủ trì | Mục tiêu | Điều kiện để đi tiếp |
+|---|---|---|---|
+| Giai đoạn 1 | **1–2 tuần** *(chủ động phía CIC)* | Trình bày với Sở, đối chiếu yêu cầu gốc, chốt nghiệp vụ và biểu mẫu | Sở mời trình bày hoặc cung cấp yêu cầu gốc |
+| Giai đoạn 2 | **3–4 tuần** *(chủ động phía CIC)* | Hoàn thiện bản dùng thật: tài khoản, phân quyền, cơ sở dữ liệu tập trung, nhật ký thay đổi | Đã chốt phạm vi nghiệp vụ ở Giai đoạn 1 |
+| Giai đoạn 3 | **Theo lịch phối hợp của Sở** *(phụ thuộc SXD)* | Thí điểm trên các công trình và nguồn cung Sở chỉ định; đánh giá an toàn thông tin; công bố sản phẩm | Sở bố trí đơn vị thí điểm và nghiệm thu thử |
+| Giai đoạn 4 | **27 tháng** *(dự kiến Q4/2027 – 2029, theo kế hoạch SXD)* | Cung cấp dịch vụ chính thức, đào tạo đơn vị sử dụng và mở rộng kết nối | Theo kết quả lựa chọn nhà cung cấp của Sở |
 
 Nếu Sở không phản hồi trong quý 1, nên dừng ở bản demo hoặc chào cho địa phương khác, tránh đầu tư tiếp khi chưa có tín hiệu.
 
@@ -171,7 +171,7 @@ Nếu Sở không phản hồi trong quý 1, nên dừng ở bản demo hoặc c
 | Mỏ và nhà thầu ngại nhập liệu | Nhập bằng Excel, quét mã trên điện thoại, chỉ hỏi số thật cần |
 | Số khai báo không đúng | Đối chiếu ba phía: mỏ xuất, công trình nhận, giấy phép |
 | Bị hỏi về an toàn thông tin | Hồ sơ nêu rõ: máy chủ trong nước, phân quyền, nhật ký, dữ liệu thuộc Sở và bàn giao đủ khi hết hạn thuê |
-| Bản đồ nền nước ngoài sai chủ quyền | Dùng ranh giới riêng có Hoàng Sa, Trường Sa; kiểm tra nhãn ở mọi mức phóng to |
+| Bản đồ nền bên ngoài không chuẩn hoặc gián đoạn | Dùng ranh giới hành chính nội bộ; kiểm tra nhãn ở mọi mức phóng to |
 | Mất mạng khi trình diễn | Có bản chạy trên máy cá nhân và video dự phòng |
 
 ## 11. Thế nào là xong bản demo
@@ -195,7 +195,7 @@ Nếu Sở không phản hồi trong quý 1, nên dừng ở bản demo hoặc c
 ## Phụ lục A – Ghi chú kỹ thuật
 
 - **Vị trí:** dựng mới trong thư mục `QL VLXD`; chỉ sao chép phần cần dùng, không sửa dự án khác.
-- **Tái sử dụng từ `QLDT_New`:** khung giao diện, bảng trượt chi tiết, đăng nhập demo đổi vai trò, bản đồ MapLibre, ranh giới 34 tỉnh thành sau sáp nhập (có Hoàng Sa, Trường Sa).
+- **Tái sử dụng từ `QLDT_New`:** khung giao diện, bảng trượt chi tiết, đăng nhập demo đổi vai trò, bản đồ MapLibre, ranh giới 34 tỉnh thành sau sáp nhập.
 - **Công nghệ:** React 19, TypeScript, Vite, Tailwind, MapLibre, Recharts. Không dùng Highcharts vì cần kiểm tra giấy phép thương mại.
 - **Dữ liệu demo:** lưu ngay trên trình duyệt, có nút khôi phục ban đầu; chưa cần máy chủ. Bản dùng thật chuyển sang PostgreSQL/Supabase tự quản, có phân quyền theo dòng dữ liệu.
 - **Cách tính:** tách riêng khỏi giao diện và có kiểm thử tự động.
